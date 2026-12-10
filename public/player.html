@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Christmas Perfect Match – Dh Foods</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --dh-green: #003e2d;
+    --dh-green-light: #005c42;
+    --cream: #fdf6ec;
+    --warm-gold: #d4a843;
+    --gold-light: #f5d78e;
+    --red: #c0392b;
+    --white: #ffffff;
+    --shadow: rgba(0,62,45,0.15);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--dh-green);
+    min-height: 100vh;
+    color: var(--dh-green);
+    overflow-x: hidden;
+  }
+
+  .snow-bg {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(180deg, var(--dh-green) 0%, #00261a 100%);
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .snowflake {
+    position: absolute;
+    color: rgba(255,255,255,0.6);
+    font-size: 1rem;
+    animation: fall linear infinite;
+    z-index: 0;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0.3; }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 16px;
+    min-height: 100vh;
+  }
+
+  .logo-header {
+    text-align: center;
+    padding: 20px 0 10px;
+  }
+
+  .logo-header img {
+    height: 40px;
+  }
+
+  .logo-text {
+    font-size: 11px;
+    color: var(--gold-light);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .title-card {
+    background: linear-gradient(135deg, var(--cream) 0%, #fff9f0 100%);
+    border-radius: 20px;
+    padding: 24px 20px;
+    text-align: center;
+    margin: 12px 0;
+    box-shadow: 0 8px 32px var(--shadow);
+    border: 2px solid var(--gold-light);
+  }
+
+  .title-card h1 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--dh-green);
+    line-height: 1.3;
+  }
+
+  .title-card h1 span { color: var(--red); }
+
+  .title-card .subtitle {
+    font-size: 13px;
+    color: var(--dh-green-light);
+    margin-top: 6px;
+    font-weight: 500;
+  }
+
+  .product-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 20px;
+    margin: 16px 0;
+    text-align: center;
+    box-shadow: 0 4px 20px var(--shadow);
+  }
+
+  .product-card img {
+    max-width: 200px;
+    max-height: 200px;
+    object-fit: contain;
+    border-radius: 12px;
+  }
+
+  .product-card .product-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dh-green);
+    margin-top: 12px;
+  }
+
+  .form-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 24px 20px;
+    margin: 16px 0;
+    box-shadow: 0 4px 20px var(--shadow);
+  }
+
+  .form-card label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dh-green);
+    margin-bottom: 6px;
+    margin-top: 14px;
+  }
+
+  .form-card label:first-child { margin-top: 0; }
+
+  .form-card input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 15px;
+    font-family: 'Montserrat', sans-serif;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-card input:focus {
+    border-color: var(--dh-green);
+  }
+
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--dh-green) 0%, var(--dh-green-light) 100%);
+    color: var(--white);
+    box-shadow: 0 4px 16px rgba(0,62,45,0.3);
+  }
+
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,62,45,0.4); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--warm-gold) 0%, #e8b84a 100%);
+    color: var(--white);
+    box-shadow: 0 4px 16px rgba(212,168,67,0.3);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--dh-green);
+    border: 2px solid var(--dh-green);
+  }
+
+  /* Question screen */
+  .question-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 24px 20px;
+    margin: 16px 0;
+    box-shadow: 0 4px 20px var(--shadow);
+  }
+
+  .player-turn {
+    display: inline-block;
+    background: var(--dh-green);
+    color: var(--gold-light);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .question-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--dh-green);
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e8e8e8;
+    border-radius: 14px;
+    background: var(--white);
+    font-size: 15px;
+    font-family: 'Montserrat', sans-serif;
+    color: var(--dh-green);
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: all 0.2s;
+    text-align: left;
+    line-height: 1.4;
+  }
+
+  .option-btn:hover { border-color: var(--dh-green); background: #f5faf8; }
+
+  .option-btn.selected {
+    border-color: var(--dh-green);
+    background: #e8f5f0;
+    font-weight: 600;
+  }
+
+  .option-btn .letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--cream);
+    font-weight: 700;
+    font-size: 14px;
+    margin-right: 12px;
+    flex-shrink: 0;
+  }
+
+  .option-btn.selected .letter {
+    background: var(--dh-green);
+    color: var(--white);
+  }
+
+  /* Result screen */
+  .result-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 28px 20px;
+    margin: 16px 0;
+    text-align: center;
+    box-shadow: 0 4px 20px var(--shadow);
+  }
+
+  .emoji-large {
+    font-size: 72px;
+    margin-bottom: 12px;
+    line-height: 1;
+  }
+
+  .mascot-img {
+    width: 160px;
+    height: auto;
+    margin-bottom: 8px;
+  }
+
+  .logo-img {
+    height: 44px;
+    filter: brightness(0) invert(1);
+  }
+
+  .result-text {
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  .result-correct { color: var(--dh-green); }
+  .result-wrong { color: var(--red); }
+
+  .gift-code-box {
+    background: linear-gradient(135deg, var(--cream) 0%, #fff9f0 100%);
+    border: 2px dashed var(--warm-gold);
+    border-radius: 14px;
+    padding: 16px;
+    margin: 16px 0;
+  }
+
+  .gift-code-box .label {
+    font-size: 12px;
+    color: var(--warm-gold);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .gift-code-box .code {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--dh-green);
+    margin-top: 4px;
+    letter-spacing: 3px;
+  }
+
+  .challenge-box {
+    background: #fef9f0;
+    border: 2px solid var(--warm-gold);
+    border-radius: 14px;
+    padding: 16px;
+    margin: 16px 0;
+    text-align: left;
+  }
+
+  .challenge-box .challenge-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--warm-gold);
+    margin-bottom: 8px;
+  }
+
+  .challenge-box .challenge-content {
+    font-size: 15px;
+    color: var(--dh-green);
+    line-height: 1.5;
+  }
+
+  .waiting-text {
+    font-size: 13px;
+    color: #888;
+    font-style: italic;
+    margin-top: 8px;
+  }
+
+  /* Summary */
+  .summary-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 20px;
+    margin: 12px 0;
+    box-shadow: 0 4px 20px var(--shadow);
+  }
+
+  .summary-card .player-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .summary-card .piece-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--dh-green);
+    color: var(--gold-light);
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .summary-card .player-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dh-green);
+  }
+
+  .decorative-line {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+    border-radius: 2px;
+    margin: 8px 0;
+  }
+
+  .hidden { display: none !important; }
+
+  /* Loading */
+  .loading {
+    text-align: center;
+    padding: 40px;
+    color: var(--cream);
+  }
+
+  .loading .spinner {
+    width: 40px; height: 40px;
+    border: 3px solid rgba(255,255,255,0.2);
+    border-top-color: var(--gold-light);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 16px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .error-card {
+    background: #fff3f3;
+    border: 2px solid var(--red);
+    border-radius: 20px;
+    padding: 24px;
+    text-align: center;
+    color: var(--red);
+    margin: 20px 0;
+  }
+
+  /* Christmas decorations */
+  .xmas-deco { text-align: center; font-size: 24px; letter-spacing: 8px; margin: 8px 0; }
+</style>
+</head>
+<body>
+
+<div class="snow-bg" id="snowBg"></div>
+
+<div class="container">
+  <!-- Logo -->
+  <div class="logo-header">
+    <img src="/images/logo-dh-foods.png" alt="Dh Foods" class="logo-img">
+    <div class="logo-text">Gia vị Việt Nam</div>
+  </div>
+
+  <!-- Loading -->
+  <div id="loadingScreen" class="loading">
+    <div class="spinner"></div>
+    <div>Đang tải...</div>
+  </div>
+
+  <!-- Error -->
+  <div id="errorScreen" class="hidden">
+    <div class="error-card">
+      <div style="font-size:48px; margin-bottom:12px;">😕</div>
+      <div style="font-size:16px; font-weight:600;" id="errorMessage">Không tìm thấy cặp này</div>
+    </div>
+  </div>
+
+  <!-- SCREEN: Welcome / Register -->
+  <div id="registerScreen" class="hidden">
+    <div class="title-card">
+      <div class="xmas-deco">🎄🎁🎅</div>
+      <h1>Christmas <span>Perfect Match</span></h1>
+      <div class="subtitle">Ghép đúng vị, mở quà bất ngờ</div>
+    </div>
+
+    <div class="product-card">
+      <img id="productImage" src="" alt="Sản phẩm">
+      <div class="product-name" id="productName"></div>
+    </div>
+
+    <div class="form-card">
+      <label>🅰️ Họ tên người giữ mảnh A</label>
+      <input type="text" id="nameA" placeholder="Nhập họ tên..." autocomplete="off">
+      <label>🅱️ Họ tên người giữ mảnh B</label>
+      <input type="text" id="nameB" placeholder="Nhập họ tên..." autocomplete="off">
+      <button class="btn btn-primary" id="btnStart" onclick="register()">🎄 Bắt đầu</button>
+    </div>
+  </div>
+
+  <!-- SCREEN: Question -->
+  <div id="questionScreen" class="hidden">
+    <div class="title-card" style="padding:16px 20px;">
+      <h1 style="font-size:16px;">Christmas <span>Perfect Match</span></h1>
+    </div>
+
+    <div class="question-card">
+      <div class="player-turn" id="playerTurn"></div>
+      <div class="question-text" id="questionText"></div>
+      <div id="optionsContainer"></div>
+      <button class="btn btn-primary" id="btnSubmit" onclick="submitAnswer()" disabled>Gửi đáp án</button>
+    </div>
+  </div>
+
+  <!-- SCREEN: Result (after each answer) -->
+  <div id="resultScreen" class="hidden">
+    <div class="result-card" id="resultCard"></div>
+    <button class="btn btn-gold hidden" id="btnNext" onclick="goNext()"></button>
+  </div>
+
+  <!-- SCREEN: Summary -->
+  <div id="summaryScreen" class="hidden">
+    <div class="title-card" style="padding:16px 20px;">
+      <div class="xmas-deco">🎄🎁🎅</div>
+      <h1 style="font-size:16px;">Tổng hợp kết quả</h1>
+    </div>
+    <div id="summaryContainer"></div>
+  </div>
+</div>
+
+<script>
+// --- Config ---
+const API_BASE = '';
+let pairId = '';
+let currentPiece = 'A';
+let selectedAnswer = null;
+let pairState = {};
+let eventSource = null;
+
+// --- Extract pair ID from URL ---
+function getPairIdFromUrl() {
+  const path = window.location.pathname;
+  const match = path.match(/\/pair\/(\d+)/);
+  if (match) return match[1].padStart(2, '0');
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('pair')) return params.get('pair').padStart(2, '0');
+  return null;
+}
+
+// --- Snow effect ---
+function createSnow() {
+  const bg = document.getElementById('snowBg');
+  const flakes = ['❄', '❅', '❆', '✦', '·'];
+  for (let i = 0; i < 30; i++) {
+    const s = document.createElement('div');
+    s.className = 'snowflake';
+    s.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+    s.style.left = Math.random() * 100 + '%';
+    s.style.fontSize = (0.6 + Math.random() * 1) + 'rem';
+    s.style.animationDuration = (5 + Math.random() * 10) + 's';
+    s.style.animationDelay = Math.random() * 10 + 's';
+    s.style.opacity = 0.3 + Math.random() * 0.5;
+    bg.appendChild(s);
+  }
+}
+createSnow();
+
+// --- Init ---
+async function init() {
+  pairId = getPairIdFromUrl();
+  if (!pairId) {
+    showError('Link không hợp lệ. Vui lòng quét lại mã QR.');
+    return;
+  }
+
+  try {
+    const res = await fetch(`${API_BASE}/api/pair/${pairId}`);
+    if (!res.ok) throw new Error('Pair not found');
+    pairState = await res.json();
+
+    // Connect SSE
+    connectSSE();
+
+    if (pairState.registered) {
+      // Already registered - determine current state
+      determineState();
+    } else {
+      showRegister();
+    }
+  } catch (e) {
+    showError('Không tìm thấy cặp này. Vui lòng quét lại mã QR.');
+  }
+}
+
+function connectSSE() {
+  if (eventSource) eventSource.close();
+  eventSource = new EventSource(`${API_BASE}/api/events/${pairId}`);
+  eventSource.onmessage = (e) => {
+    const data = JSON.parse(e.data);
+    if (data.type === 'challenge_approved') {
+      handleChallengeApproved(data);
+    }
+  };
+}
+
+function handleChallengeApproved(data) {
+  // Update local state
+  if (data.piece === 'A' && pairState.player_a) {
+    pairState.player_a.challenge_approved = true;
+    pairState.player_a.gift_code = data.gift_code;
+  }
+  if (data.piece === 'B' && pairState.player_b) {
+    pairState.player_b.challenge_approved = true;
+    pairState.player_b.gift_code = data.gift_code;
+  }
+
+  // Update UI if on summary or result screen
+  const summaryScreen = document.getElementById('summaryScreen');
+  const resultScreen = document.getElementById('resultScreen');
+  if (!summaryScreen.classList.contains('hidden')) {
+    showSummary();
+  }
+  if (!resultScreen.classList.contains('hidden') && currentPiece === data.piece) {
+    // Refresh result display
+    refreshCurrentResult(data);
+  }
+}
+
+function refreshCurrentResult(data) {
+  const resultCard = document.getElementById('resultCard');
+  resultCard.innerHTML = `
+    <img src="/images/mascot-correct.png" class="mascot-img" alt="Đúng rồi!">
+    <div class="result-text result-correct">Đã hoàn thành thử thách!</div>
+    <div class="gift-code-box">
+      <div class="label">🎁 Mã quà của bạn</div>
+      <div class="code">${data.gift_code}</div>
+    </div>
+  `;
+}
+
+function determineState() {
+  const pa = pairState.player_a;
+  const pb = pairState.player_b;
+
+  // Both answered -> summary
+  if (pa?.answered && pb?.answered) {
+    showSummary();
+    return;
+  }
+
+  // A not answered yet
+  if (!pa?.answered) {
+    currentPiece = 'A';
+    loadQuestion('A');
+    return;
+  }
+
+  // A answered but B not
+  if (pa?.answered && !pb?.answered) {
+    // Show transition to B
+    currentPiece = 'B';
+    loadQuestion('B');
+    return;
+  }
+}
+
+// --- Show screens ---
+function hideAll() {
+  ['loadingScreen','errorScreen','registerScreen','questionScreen','resultScreen','summaryScreen']
+    .forEach(id => document.getElementById(id).classList.add('hidden'));
+}
+
+function showError(msg) {
+  hideAll();
+  document.getElementById('errorMessage').textContent = msg;
+  document.getElementById('errorScreen').classList.remove('hidden');
+}
+
+function showRegister() {
+  hideAll();
+  document.getElementById('registerScreen').classList.remove('hidden');
+  document.getElementById('productImage').src = `${API_BASE}/images/${pairState.image_file}`;
+  document.getElementById('productName').textContent = pairState.product_name;
+}
+
+async function register() {
+  const nameA = document.getElementById('nameA').value.trim();
+  const nameB = document.getElementById('nameB').value.trim();
+  if (!nameA || !nameB) {
+    alert('Vui lòng nhập đủ họ tên hai người!');
+    return;
+  }
+
+  const btn = document.getElementById('btnStart');
+  btn.disabled = true;
+  btn.textContent = 'Đang xử lý...';
+
+  try {
+    const res = await fetch(`${API_BASE}/api/pair/${pairId}/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name_a: nameA, name_b: nameB })
+    });
+    const data = await res.json();
+    if (data.success || data.already_registered) {
+      pairState.registered = true;
+      pairState.name_a = data.already_registered ? data.name_a : nameA;
+      pairState.name_b = data.already_registered ? data.name_b : nameB;
+      currentPiece = 'A';
+      loadQuestion('A');
+    }
+  } catch (e) {
+    alert('Lỗi kết nối. Vui lòng thử lại.');
+    btn.disabled = false;
+    btn.textContent = '🎄 Bắt đầu';
+  }
+}
+
+async function loadQuestion(piece) {
+  hideAll();
+  document.getElementById('loadingScreen').classList.remove('hidden');
+
+  try {
+    const res = await fetch(`${API_BASE}/api/pair/${pairId}/question/${piece}`);
+    const data = await res.json();
+
+    if (data.already_answered) {
+      // Show result for this person
+      showAnswerResult(piece, data);
+      return;
+    }
+
+    showQuestion(piece, data);
+  } catch (e) {
+    showError('Lỗi tải câu hỏi.');
+  }
+}
+
+function showQuestion(piece, data) {
+  hideAll();
+  selectedAnswer = null;
+  document.getElementById('questionScreen').classList.remove('hidden');
+
+  const name = piece === 'A' ? pairState.name_a : pairState.name_b;
+  document.getElementById('playerTurn').textContent = `Mảnh ${piece} · ${name}`;
+  document.getElementById('questionText').textContent = data.question;
+
+  const container = document.getElementById('optionsContainer');
+  container.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  for (const l of letters) {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="letter">${l}</span><span>${data.options[l]}</span>`;
+    btn.onclick = () => selectOption(l);
+    btn.id = `opt-${l}`;
+    container.appendChild(btn);
+  }
+
+  document.getElementById('btnSubmit').disabled = true;
+}
+
+function selectOption(letter) {
+  selectedAnswer = letter;
+  document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  document.getElementById(`opt-${letter}`).classList.add('selected');
+  document.getElementById('btnSubmit').disabled = false;
+}
+
+async function submitAnswer() {
+  if (!selectedAnswer) return;
+
+  const btn = document.getElementById('btnSubmit');
+  btn.disabled = true;
+  btn.textContent = 'Đang gửi...';
+
+  try {
+    const res = await fetch(`${API_BASE}/api/pair/${pairId}/answer/${currentPiece}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ answer: selectedAnswer })
+    });
+    const data = await res.json();
+    showAnswerResult(currentPiece, data);
+  } catch (e) {
+    alert('Lỗi gửi đáp án. Vui lòng thử lại.');
+    btn.disabled = false;
+    btn.textContent = 'Gửi đáp án';
+  }
+}
+
+function showAnswerResult(piece, data) {
+  hideAll();
+  document.getElementById('resultScreen').classList.remove('hidden');
+  const card = document.getElementById('resultCard');
+
+  // Update local state
+  if (piece === 'A') {
+    pairState.player_a = { ...pairState.player_a, answered: true, is_correct: data.is_correct, challenge_approved: data.challenge_approved };
+    if (data.gift_code) pairState.player_a.gift_code = data.gift_code;
+  } else {
+    pairState.player_b = { ...pairState.player_b, answered: true, is_correct: data.is_correct, challenge_approved: data.challenge_approved };
+    if (data.gift_code) pairState.player_b.gift_code = data.gift_code;
+  }
+
+  if (data.is_correct) {
+    card.innerHTML = `
+      <img src="/images/mascot-correct.png" class="mascot-img" alt="Đúng rồi!">
+      <div class="result-text result-correct">Chính xác!</div>
+      <div class="gift-code-box">
+        <div class="label">🎁 Mã quà của bạn</div>
+        <div class="code">${data.gift_code}</div>
+      </div>
+    `;
+  } else if (data.challenge_approved) {
+    card.innerHTML = `
+      <img src="/images/mascot-correct.png" class="mascot-img" alt="Đúng rồi!">
+      <div class="result-text result-correct">Đã hoàn thành thử thách!</div>
+      <div class="gift-code-box">
+        <div class="label">🎁 Mã quà của bạn</div>
+        <div class="code">${data.gift_code}</div>
+      </div>
+    `;
+  } else {
+    let challengeHtml = '';
+    if (data.challenge_text) {
+      challengeHtml = `
+        <div class="challenge-box" id="challengeBox-${piece}">
+          <div class="challenge-title">🎯 Thử thách của bạn</div>
+          <div class="challenge-content">${data.challenge_text}</div>
+        </div>
+        <div class="waiting-text">⏳ Vui lòng hoàn thành thử thách và chờ BTC xác nhận</div>
+      `;
+    }
+
+    card.innerHTML = `
+      <img src="/images/mascot-wrong.png" class="mascot-img" alt="Hu hu!">
+      <div class="result-text result-wrong">Chưa chính xác!</div>
+      <div id="challengeArea-${piece}">
+        <button class="btn btn-gold" onclick="revealChallenge('${piece}')" id="btnChallenge-${piece}" ${data.challenge_text ? 'style="display:none"' : ''}>
+          <img src="/images/mascot-challenge.png" style="width:32px; height:auto; vertical-align:middle; margin-right:6px;">Mở thử thách
+        </button>
+        ${challengeHtml}
+      </div>
+    `;
+  }
+
+  // Show next button
+  const btnNext = document.getElementById('btnNext');
+  if (piece === 'A') {
+    btnNext.textContent = 'Tiếp tục – Người thứ hai trả lời ▶';
+    btnNext.classList.remove('hidden');
+  } else {
+    btnNext.textContent = 'Xem tổng hợp kết quả 📊';
+    btnNext.classList.remove('hidden');
+  }
+}
+
+async function revealChallenge(piece) {
+  try {
+    const res = await fetch(`${API_BASE}/api/pair/${pairId}/reveal-challenge/${piece}`, { method: 'POST' });
+    const data = await res.json();
+
+    const challengeBtn = document.getElementById(`btnChallenge-${piece}`);
+    if (challengeBtn) challengeBtn.style.display = 'none';
+
+    const area = document.getElementById(`challengeArea-${piece}`);
+    if (area) {
+      const existing = document.getElementById(`challengeBox-${piece}`);
+      if (!existing) {
+        area.innerHTML += `
+          <div class="challenge-box" id="challengeBox-${piece}">
+            <div class="challenge-title">🎯 Thử thách của bạn</div>
+            <div class="challenge-content">${data.challenge_text}</div>
+          </div>
+          <div class="waiting-text">⏳ Vui lòng hoàn thành thử thách và chờ BTC xác nhận</div>
+        `;
+      }
+    }
+  } catch (e) {
+    alert('Lỗi tải thử thách.');
+  }
+}
+
+function goNext() {
+  if (currentPiece === 'A') {
+    currentPiece = 'B';
+    loadQuestion('B');
+  } else {
+    showSummary();
+  }
+}
+
+async function showSummary() {
+  hideAll();
+  document.getElementById('loadingScreen').classList.remove('hidden');
+
+  try {
+    const res = await fetch(`${API_BASE}/api/pair/${pairId}/summary`);
+    const data = await res.json();
+    pairState = { ...pairState, ...data };
+
+    hideAll();
+    document.getElementById('summaryScreen').classList.remove('hidden');
+
+    const container = document.getElementById('summaryContainer');
+    container.innerHTML = '';
+
+    for (const player of [data.player_a, data.player_b]) {
+      if (!player) continue;
+      const card = document.createElement('div');
+      card.className = 'summary-card';
+      card.id = `summary-${player.piece}`;
+
+      let resultHtml = '';
+      if (player.is_correct) {
+        resultHtml = `
+          <div style="text-align:center;">
+            <img src="/images/mascot-correct.png" class="mascot-img" style="width:120px;" alt="Đúng rồi!">
+            <div class="result-text result-correct" style="font-size:16px;">Chính xác!</div>
+            <div class="gift-code-box">
+              <div class="label">🎁 Mã quà</div>
+              <div class="code">${player.gift_code}</div>
+            </div>
+          </div>
+        `;
+      } else if (player.challenge_approved) {
+        resultHtml = `
+          <div style="text-align:center;">
+            <img src="/images/mascot-correct.png" class="mascot-img" style="width:120px;" alt="Đúng rồi!">
+            <div class="result-text result-correct" style="font-size:16px;">Đã hoàn thành thử thách!</div>
+            <div class="gift-code-box">
+              <div class="label">🎁 Mã quà</div>
+              <div class="code">${player.gift_code}</div>
+            </div>
+          </div>
+        `;
+      } else if (player.answered) {
+        let challengeArea = '';
+        if (player.challenge_text) {
+          challengeArea = `
+            <div class="challenge-box">
+              <div class="challenge-title">🎯 Thử thách</div>
+              <div class="challenge-content">${player.challenge_text}</div>
+            </div>
+            <div class="waiting-text">⏳ Chờ BTC xác nhận</div>
+          `;
+        } else {
+          challengeArea = `
+            <button class="btn btn-gold" onclick="revealChallengeSummary('${player.piece}', this)" style="font-size:14px; padding:12px;">
+              <img src="/images/mascot-challenge.png" style="width:28px; height:auto; vertical-align:middle; margin-right:4px;">Mở thử thách
+            </button>
+          `;
+        }
+        resultHtml = `
+          <div style="text-align:center;">
+            <img src="/images/mascot-wrong.png" class="mascot-img" style="width:120px;" alt="Hu hu!">
+            <div class="result-text result-wrong" style="font-size:16px;">Chưa chính xác!</div>
+            <div id="summaryChallenge-${player.piece}">${challengeArea}</div>
+          </div>
+        `;
+      } else {
+        resultHtml = `<div style="text-align:center; color:#999; font-style:italic;">Chưa trả lời</div>`;
+      }
+
+      card.innerHTML = `
+        <div class="player-label">
+          <span class="piece-badge">${player.piece}</span>
+          <span class="player-name">${player.name || '---'}</span>
+        </div>
+        <div class="decorative-line"></div>
+        ${resultHtml}
+      `;
+      container.appendChild(card);
+    }
+  } catch (e) {
+    showError('Lỗi tải tổng hợp.');
+  }
+}
+
+async function revealChallengeSummary(piece, btn) {
+  try {
+    const res = await fetch(`${API_BASE}/api/pair/${pairId}/reveal-challenge/${piece}`, { method: 'POST' });
+    const data = await res.json();
+    const area = document.getElementById(`summaryChallenge-${piece}`);
+    if (area) {
+      area.innerHTML = `
+        <div class="challenge-box">
+          <div class="challenge-title">🎯 Thử thách</div>
+          <div class="challenge-content">${data.challenge_text}</div>
+        </div>
+        <div class="waiting-text">⏳ Chờ BTC xác nhận</div>
+      `;
+    }
+  } catch (e) { alert('Lỗi tải thử thách.'); }
+}
+
+// --- Start ---
+init();
+</script>
+</body>
+</html>

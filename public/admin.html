@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin – Christmas Perfect Match</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --dh-green: #003e2d;
+    --dh-green-light: #005c42;
+    --cream: #fdf6ec;
+    --warm-gold: #d4a843;
+    --gold-light: #f5d78e;
+    --red: #c0392b;
+    --white: #ffffff;
+    --bg: #f5f5f5;
+    --border: #e0e0e0;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--bg);
+    color: #333;
+  }
+
+  .admin-header {
+    background: var(--dh-green);
+    color: var(--white);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+
+  .admin-header h1 {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .admin-header .brand {
+    font-size: 13px;
+    color: var(--gold-light);
+    font-weight: 500;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    padding: 16px 24px;
+  }
+
+  .stat-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .stat-card .number {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--dh-green);
+  }
+
+  .stat-card .label {
+    font-size: 12px;
+    color: #888;
+    font-weight: 600;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .stat-card.highlight .number { color: var(--warm-gold); }
+  .stat-card.warning .number { color: var(--red); }
+
+  .toolbar {
+    display: flex;
+    gap: 12px;
+    padding: 8px 24px 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .toolbar input, .toolbar select {
+    padding: 10px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: 'Montserrat', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .toolbar input:focus, .toolbar select:focus {
+    border-color: var(--dh-green);
+  }
+
+  .toolbar input { flex: 1; min-width: 200px; }
+
+  .table-wrapper {
+    padding: 0 24px 24px;
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    min-width: 1100px;
+  }
+
+  thead th {
+    background: var(--dh-green);
+    color: var(--white);
+    padding: 12px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: left;
+    white-space: nowrap;
+    position: sticky;
+    top: 56px;
+    z-index: 10;
+  }
+
+  tbody td {
+    padding: 10px 14px;
+    font-size: 13px;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: top;
+  }
+
+  tbody tr:hover { background: #f9fafb; }
+  tbody tr:last-child td { border-bottom: none; }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .badge-correct { background: #e8f5e9; color: #2e7d32; }
+  .badge-wrong { background: #ffebee; color: #c62828; }
+  .badge-waiting { background: #fff3e0; color: #ef6c00; }
+  .badge-pending { background: #f5f5f5; color: #999; }
+  .badge-approved { background: #e3f2fd; color: #1565c0; }
+
+  .gift-status {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .btn-approve {
+    display: inline-block;
+    padding: 6px 14px;
+    background: var(--warm-gold);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn-approve:hover { background: #c09538; }
+  .btn-approve:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .challenge-preview {
+    font-size: 11px;
+    color: #666;
+    font-style: italic;
+    max-width: 200px;
+    cursor: pointer;
+  }
+
+  .challenge-preview:hover { color: var(--dh-green); }
+
+  .cell-answer {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .cell-answer .letter { font-weight: 700; color: var(--dh-green); }
+
+  .pair-col {
+    font-weight: 700;
+    color: var(--dh-green);
+    white-space: nowrap;
+  }
+
+  .piece-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--dh-green);
+    color: var(--gold-light);
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  .gift-code-cell {
+    font-weight: 700;
+    font-family: monospace;
+    font-size: 14px;
+    color: var(--dh-green);
+  }
+
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .modal-overlay.show { display: flex; }
+
+  .modal {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+  }
+
+  .modal h3 { font-size: 16px; margin-bottom: 12px; color: var(--dh-green); }
+  .modal p { font-size: 14px; color: #666; margin-bottom: 16px; line-height: 1.5; }
+
+  .modal-btns {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .modal-btns button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    cursor: pointer;
+  }
+
+  .modal-btns .btn-cancel { background: #f0f0f0; color: #666; }
+  .modal-btns .btn-confirm { background: var(--dh-green); color: var(--white); }
+
+  @media (max-width: 768px) {
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .admin-header { padding: 12px 16px; }
+    .toolbar { padding: 8px 16px 12px; }
+    .table-wrapper { padding: 0 16px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="admin-header">
+  <div style="display:flex; align-items:center; gap:12px;">
+    <img src="/images/logo-dh-foods.png" alt="Dh Foods" style="height:36px; filter:brightness(0) invert(1);">
+    <div>
+      <h1>🎄 Christmas Perfect Match</h1>
+      <div class="brand">Bảng điều khiển BTC</div>
+    </div>
+  </div>
+  <div style="font-size:13px; color:var(--gold-light);">
+    <span id="liveIndicator" style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#4caf50; margin-right:4px;"></span>
+    Trực tiếp
+  </div>
+</div>
+
+<div class="stats-row">
+  <div class="stat-card">
+    <div class="number" id="statRegistered">0</div>
+    <div class="label">Đã đăng ký</div>
+  </div>
+  <div class="stat-card">
+    <div class="number" id="statAnswered">0</div>
+    <div class="label">Đã trả lời</div>
+  </div>
+  <div class="stat-card warning">
+    <div class="number" id="statWaiting">0</div>
+    <div class="label">Chờ thử thách</div>
+  </div>
+  <div class="stat-card highlight">
+    <div class="number" id="statGift">0</div>
+    <div class="label">Đã mở mã</div>
+  </div>
+</div>
+
+<div class="toolbar">
+  <input type="text" id="searchInput" placeholder="🔍 Tìm theo tên hoặc mã quà..." oninput="filterTable()">
+  <select id="filterStatus" onchange="filterTable()">
+    <option value="">Tất cả trạng thái</option>
+    <option value="Chưa trả lời">Chưa trả lời</option>
+    <option value="Đã mở mã">Đã mở mã</option>
+    <option value="Chờ thử thách">Chờ thử thách</option>
+  </select>
+</div>
+
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>Họ tên</th>
+        <th>Cặp</th>
+        <th>Mảnh</th>
+        <th>Mã quà</th>
+        <th>Câu hỏi</th>
+        <th>Người chơi chọn</th>
+        <th>Đáp án đúng</th>
+        <th>Kết quả</th>
+        <th>Trạng thái quà</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody">
+      <tr><td colspan="9" style="text-align:center; padding:40px; color:#999;">Đang tải dữ liệu...</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Challenge Modal -->
+<div class="modal-overlay" id="challengeModal">
+  <div class="modal">
+    <h3>🎯 Nội dung thử thách</h3>
+    <p id="modalChallengeText"></p>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal()">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const API_BASE = '';
+const ADMIN_TOKEN = new URLSearchParams(window.location.search).get('token') || '';
+let allPlayers = [];
+let eventSource = null;
+
+async function loadDashboard() {
+  try {
+    const res = await fetch(`${API_BASE}/api/admin/dashboard`, {
+      headers: { 'X-Admin-Token': ADMIN_TOKEN }
+    });
+    if (res.status === 403) {
+      document.getElementById('tableBody').innerHTML = '<tr><td colspan="9" style="text-align:center; padding:40px; color:#c00; font-weight:600;">⛔ Không có quyền truy cập</td></tr>';
+      return;
+    }
+    const data = await res.json();
+    updateStats(data.stats);
+    allPlayers = data.players;
+    renderTable(allPlayers);
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+function updateStats(stats) {
+  document.getElementById('statRegistered').textContent = stats.registered;
+  document.getElementById('statAnswered').textContent = stats.answered;
+  document.getElementById('statWaiting').textContent = stats.waiting_challenge;
+  document.getElementById('statGift').textContent = stats.gift_revealed;
+}
+
+function renderTable(players) {
+  const tbody = document.getElementById('tableBody');
+  if (players.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:40px; color:#999;">Không có dữ liệu phù hợp</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = players.map(p => {
+    const chosenDisplay = p.chosen_answer
+      ? `<span class="letter">${p.chosen_answer}.</span> ${p.chosen_content}`
+      : '<span style="color:#999">—</span>';
+
+    const correctDisplay = `<span class="letter">${p.correct_answer}.</span> ${p.correct_content}`;
+
+    let resultBadge = '';
+    if (!p.chosen_answer) {
+      resultBadge = '<span class="badge badge-pending">—</span>';
+    } else if (p.is_correct) {
+      resultBadge = '<span class="badge badge-correct">Đúng ✓</span>';
+    } else {
+      resultBadge = '<span class="badge badge-wrong">Sai ✗</span>';
+    }
+
+    let giftStatusHtml = '';
+    if (p.gift_status === 'Chưa trả lời') {
+      giftStatusHtml = '<span class="badge badge-pending">Chưa trả lời</span>';
+    } else if (p.gift_status === 'Đã mở mã') {
+      const note = p.challenge_approved ? '<div style="font-size:11px; color:#1565c0; margin-top:4px;">📋 BTC đã duyệt</div>' : '';
+      giftStatusHtml = `<span class="badge badge-correct">Đã mở mã</span>${note}`;
+    } else if (p.gift_status === 'Chờ thử thách') {
+      giftStatusHtml = `
+        <div class="gift-status">
+          <span class="badge badge-waiting">Chờ thử thách</span>
+          ${p.challenge_text ? `<div class="challenge-preview" onclick="showChallenge('${escapeHtml(p.challenge_text)}')" title="Bấm để xem">📋 ${p.challenge_text.substring(0, 30)}...</div>` : ''}
+          <button class="btn-approve" onclick="approveChallenge('${p.pair_id}', '${p.piece}', this)">✓ Xác nhận hoàn thành</button>
+        </div>
+      `;
+    }
+
+    return `<tr data-name="${(p.player_name||'').toLowerCase()}" data-code="${p.gift_code}" data-status="${p.gift_status}">
+      <td style="font-weight:600;">${p.player_name || '<span style="color:#ccc">Chưa đăng ký</span>'}</td>
+      <td class="pair-col">${p.pair_id}</td>
+      <td><span class="piece-badge">${p.piece}</span></td>
+      <td class="gift-code-cell">${p.gift_code}</td>
+      <td style="max-width:250px; font-size:12px; line-height:1.4;">${p.question}</td>
+      <td class="cell-answer">${chosenDisplay}</td>
+      <td class="cell-answer">${correctDisplay}</td>
+      <td>${resultBadge}</td>
+      <td>${giftStatusHtml}</td>
+    </tr>`;
+  }).join('');
+}
+
+function escapeHtml(text) {
+  return text.replace(/'/g, "\\'").replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function filterTable() {
+  const search = document.getElementById('searchInput').value.toLowerCase().trim();
+  const status = document.getElementById('filterStatus').value;
+
+  const filtered = allPlayers.filter(p => {
+    const matchSearch = !search ||
+      (p.player_name || '').toLowerCase().includes(search) ||
+      p.gift_code.includes(search);
+    const matchStatus = !status || p.gift_status === status;
+    return matchSearch && matchStatus;
+  });
+
+  renderTable(filtered);
+}
+
+async function approveChallenge(pairId, piece, btn) {
+  btn.disabled = true;
+  btn.textContent = 'Đang xử lý...';
+
+  try {
+    const res = await fetch(`${API_BASE}/api/admin/approve/${pairId}/${piece}`, {
+      method: 'POST',
+      headers: { 'X-Admin-Token': ADMIN_TOKEN }
+    });
+    const data = await res.json();
+    if (data.success) {
+      // Reload
+      loadDashboard();
+    }
+  } catch (e) {
+    alert('Lỗi xác nhận. Thử lại.');
+    btn.disabled = false;
+    btn.textContent = '✓ Xác nhận hoàn thành';
+  }
+}
+
+function showChallenge(text) {
+  document.getElementById('modalChallengeText').textContent = text;
+  document.getElementById('challengeModal').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('challengeModal').classList.remove('show');
+}
+
+// SSE for real-time
+function connectAdminSSE() {
+  eventSource = new EventSource(`${API_BASE}/api/admin/events?token=${ADMIN_TOKEN}`);
+  eventSource.onmessage = (e) => {
+    const data = JSON.parse(e.data);
+    if (['registration', 'answer', 'challenge_approved'].includes(data.type)) {
+      loadDashboard();
+    }
+  };
+  eventSource.onerror = () => {
+    document.getElementById('liveIndicator').style.background = '#f44336';
+    setTimeout(() => {
+      eventSource.close();
+      connectAdminSSE();
+    }, 3000);
+  };
+}
+
+// Init
+loadDashboard();
+connectAdminSSE();
+</script>
+</body>
+</html>
