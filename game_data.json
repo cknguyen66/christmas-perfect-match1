@@ -1,0 +1,1227 @@
+[
+  {
+    "pair_id": "01",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "01",
+        "difficulty": "Thường",
+        "question": "Người ta thường treo vật gì bên lò sưởi để ông già Noel bỏ quà vào?",
+        "options": {
+          "A": "Găng tay",
+          "B": "Khăn choàng",
+          "C": "Chiếc tất",
+          "D": "Mũ len"
+        },
+        "correct_answer": "C",
+        "correct_content": "Chiếc tất"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "31",
+        "difficulty": "Thường",
+        "question": "Kẹo gậy Giáng sinh thường có hai màu sọc nào?",
+        "options": {
+          "A": "Xanh và cam",
+          "B": "Tím và vàng",
+          "C": "Đỏ và trắng",
+          "D": "Đen và bạc"
+        },
+        "correct_answer": "C",
+        "correct_content": "Đỏ và trắng"
+      }
+    },
+    "product_name": "GVHC Bò Kho",
+    "image_file": "product_01.jpg"
+  },
+  {
+    "pair_id": "02",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "02",
+        "difficulty": "Thường",
+        "question": "Trong các nguyên liệu sau, loại nào thường được dùng để tạo vị chua cho canh chua?",
+        "options": {
+          "A": "Gừng",
+          "B": "Tỏi",
+          "C": "Tiêu",
+          "D": "Me"
+        },
+        "correct_answer": "D",
+        "correct_content": "Me"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "32",
+        "difficulty": "Thường",
+        "question": "Muốn thêm một gia vị từ củ có mùi ấm, hơi cay, thường dùng để pha trà nóng, bạn chọn hũ nào?",
+        "options": {
+          "A": "Natural Gừng Bột",
+          "B": "Natural Tỏi Bột",
+          "C": "Natural Hành Bột",
+          "D": "Natural Tiêu Đen Xay"
+        },
+        "correct_answer": "A",
+        "correct_content": "Natural Gừng Bột"
+      }
+    },
+    "product_name": "GVHC Cà Ri",
+    "image_file": "product_02.jpg"
+  },
+  {
+    "pair_id": "03",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "03",
+        "difficulty": "Thường",
+        "question": "Khi phi hành để rắc lên xôi, trạng thái nào thường được mong đợi?",
+        "options": {
+          "A": "Vàng giòn",
+          "B": "Mềm nhũn",
+          "C": "Trắng trong",
+          "D": "Cháy đen"
+        },
+        "correct_answer": "A",
+        "correct_content": "Vàng giòn"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "33",
+        "difficulty": "Thường",
+        "question": "Di sản nào được UNESCO mô tả là một thương cảng quy mô nhỏ được bảo tồn tốt, từng hoạt động từ thế kỷ XV đến XIX?",
+        "options": {
+          "A": "Thánh địa Mỹ Sơn",
+          "B": "Cố đô Huế",
+          "C": "Phố cổ Hội An",
+          "D": "Thành nhà Hồ"
+        },
+        "correct_answer": "C",
+        "correct_content": "Phố cổ Hội An"
+      }
+    },
+    "product_name": "GVHC Kho Tàu",
+    "image_file": "product_03.jpg"
+  },
+  {
+    "pair_id": "04",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "04",
+        "difficulty": "Thường",
+        "question": "Trong bài Jingle Bells, tiếng leng keng được nhắc đến là tiếng gì?",
+        "options": {
+          "A": "Tiếng trống",
+          "B": "Tiếng pháo",
+          "C": "Tiếng chuông",
+          "D": "Tiếng sáo"
+        },
+        "correct_answer": "C",
+        "correct_content": "Tiếng chuông"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "34",
+        "difficulty": "Thường",
+        "question": "Nếu đứng quay mặt về phía Bắc rồi quay sang phải 90°, bạn sẽ nhìn về hướng nào?",
+        "options": {
+          "A": "Tây",
+          "B": "Đông",
+          "C": "Nam",
+          "D": "Bắc"
+        },
+        "correct_answer": "B",
+        "correct_content": "Đông"
+      }
+    },
+    "product_name": "GVHC Lẩu Chua Cay",
+    "image_file": "product_04.jpg"
+  },
+  {
+    "pair_id": "05",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "05",
+        "difficulty": "Khó",
+        "question": "Một công thức cho 4 người cần 3 thìa xốt. Giữ nguyên tỷ lệ, nấu cho 10 người cần bao nhiêu thìa?",
+        "options": {
+          "A": "6",
+          "B": "7,5",
+          "C": "8",
+          "D": "9"
+        },
+        "correct_answer": "B",
+        "correct_content": "7,5"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "35",
+        "difficulty": "Thường",
+        "question": "Trong công thức Lẩu Chua Cay của Dh Foods, bộ ba nào được thêm vào sau khi khuấy tan xốt để nước dùng dậy mùi?",
+        "options": {
+          "A": "Ngò gai, rau om, hành lá",
+          "B": "Quế, hồi, thảo quả",
+          "C": "Hành tây, cà rốt, cần tây",
+          "D": "Sả, riềng, lá chanh"
+        },
+        "correct_answer": "D",
+        "correct_content": "Sả, riềng, lá chanh"
+      }
+    },
+    "product_name": "GVHC Nướng Mật Ong",
+    "image_file": "product_05.jpg"
+  },
+  {
+    "pair_id": "06",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "06",
+        "difficulty": "Thường",
+        "question": "Một viên đá lấy từ tủ đông tan dần trong ly. Nó chuyển từ trạng thái nào sang trạng thái nào?",
+        "options": {
+          "A": "Lỏng → khí",
+          "B": "Khí → lỏng",
+          "C": "Lỏng → rắn",
+          "D": "Rắn → lỏng"
+        },
+        "correct_answer": "D",
+        "correct_content": "Rắn → lỏng"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "36",
+        "difficulty": "Thường",
+        "question": "Loại quả nào dưới đây thường được cắt ra để vắt lấy nước chua?",
+        "options": {
+          "A": "Chuối",
+          "B": "Nho",
+          "C": "Chanh",
+          "D": "Táo"
+        },
+        "correct_answer": "C",
+        "correct_content": "Chanh"
+      }
+    },
+    "product_name": "GVHC Nướng Muối Ớt",
+    "image_file": "product_06.jpg"
+  },
+  {
+    "pair_id": "07",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "07",
+        "difficulty": "Thường",
+        "question": "Trong bốn nguyên liệu sau, loại nào không thuộc nhóm hải sản?",
+        "options": {
+          "A": "Nấm",
+          "B": "Mực",
+          "C": "Tôm",
+          "D": "Nghêu"
+        },
+        "correct_answer": "A",
+        "correct_content": "Nấm"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "37",
+        "difficulty": "Thường",
+        "question": "Khi làm tôm sốt Thái theo công thức Dh Foods, xốt nào tạo vị chua cay và hương sả tắc?",
+        "options": {
+          "A": "Xốt Thái Sả Tắc",
+          "B": "Xốt Cơm Trộn",
+          "C": "Xốt Trộn Gỏi-Nộm",
+          "D": "Xốt Nướng Ngũ Vị"
+        },
+        "correct_answer": "A",
+        "correct_content": "Xốt Thái Sả Tắc"
+      }
+    },
+    "product_name": "GVHC Nướng Ngũ Vị",
+    "image_file": "product_07.jpg"
+  },
+  {
+    "pair_id": "08",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "08",
+        "difficulty": "Thường",
+        "question": "Dụng cụ nào phù hợp nhất để đo 100 ml nước?",
+        "options": {
+          "A": "Cân điện tử",
+          "B": "Nhiệt kế",
+          "C": "Ca đong",
+          "D": "Đồng hồ bấm giờ"
+        },
+        "correct_answer": "C",
+        "correct_content": "Ca đong"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "38",
+        "difficulty": "Thường",
+        "question": "Theo danh sách thành phần trên website Dh Foods, Sa Tế Hội An có loại hạt nào?",
+        "options": {
+          "A": "Hạt dổi",
+          "B": "Hạt mắc khén",
+          "C": "Mè trắng",
+          "D": "Hạt điều"
+        },
+        "correct_answer": "C",
+        "correct_content": "Mè trắng"
+      }
+    },
+    "product_name": "GVHC Phở Bò",
+    "image_file": "product_08.jpg"
+  },
+  {
+    "pair_id": "09",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "09",
+        "difficulty": "Thường",
+        "question": "Tên nào dưới đây là một sản phẩm dạng xốt gia vị hoàn chỉnh?",
+        "options": {
+          "A": "Muối Chấm Hoa Quả",
+          "B": "Xốt Gia Vị Hoàn Chỉnh Canh Chua",
+          "C": "Natural Hành Bột",
+          "D": "Natural Tiêu Đen Xay"
+        },
+        "correct_answer": "B",
+        "correct_content": "Xốt Gia Vị Hoàn Chỉnh Canh Chua"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "39",
+        "difficulty": "Thường",
+        "question": "Trong mô tả món gà nướng muối ớt, Dh Foods gợi ý ăn kèm bộ đôi nào?",
+        "options": {
+          "A": "Bún tươi và giá đỗ",
+          "B": "Khoai tây và cà rốt",
+          "C": "Cơm lam và dưa leo",
+          "D": "Bánh mì và cải thảo"
+        },
+        "correct_answer": "C",
+        "correct_content": "Cơm lam và dưa leo"
+      }
+    },
+    "product_name": "GVHC Canh Chua",
+    "image_file": "product_09.jpg"
+  },
+  {
+    "pair_id": "10",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "10",
+        "difficulty": "Khó",
+        "question": "Sao Thủy gần Mặt Trời nhất. Vậy hành tinh nào có nhiệt độ bề mặt trung bình cao nhất?",
+        "options": {
+          "A": "Sao Thủy",
+          "B": "Sao Hỏa",
+          "C": "Sao Kim",
+          "D": "Sao Mộc"
+        },
+        "correct_answer": "C",
+        "correct_content": "Sao Kim"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "40",
+        "difficulty": "Thường",
+        "question": "Trong dàn nhạc, nhạc cụ nào dưới đây có phím, dây và búa gõ vào dây bên trong?",
+        "options": {
+          "A": "Sáo",
+          "B": "Trống",
+          "C": "Piano cơ",
+          "D": "Trumpet"
+        },
+        "correct_answer": "C",
+        "correct_content": "Piano cơ"
+      }
+    },
+    "product_name": "GVHC Xào Chua Ngọt",
+    "image_file": "product_10.jpg"
+  },
+  {
+    "pair_id": "11",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "11",
+        "difficulty": "Thường",
+        "question": "Muốn làm kim chi có màu đỏ đẹp, vị cay nhẹ và hậu ngọt, Dh Foods gợi ý dùng gia vị nào?",
+        "options": {
+          "A": "Natural Tiêu Đen Xay",
+          "B": "Natural Ớt Bột Kiểu Hàn Quốc",
+          "C": "Natural Hành Bột",
+          "D": "Natural Gừng Bột"
+        },
+        "correct_answer": "B",
+        "correct_content": "Natural Ớt Bột Kiểu Hàn Quốc"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "41",
+        "difficulty": "Thường",
+        "question": "Trong Hệ Mặt Trời, hành tinh nào ở xa Mặt Trời nhất trong tám hành tinh?",
+        "options": {
+          "A": "Sao Thổ",
+          "B": "Sao Thiên Vương",
+          "C": "Sao Mộc",
+          "D": "Sao Hải Vương"
+        },
+        "correct_answer": "D",
+        "correct_content": "Sao Hải Vương"
+      }
+    },
+    "product_name": "Xốt Thái Sả Tắc",
+    "image_file": "product_11.jpg"
+  },
+  {
+    "pair_id": "12",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "12",
+        "difficulty": "Thường",
+        "question": "Khi cuốn gỏi cuốn, bánh tráng thường được làm ẩm trước để làm gì?",
+        "options": {
+          "A": "Dễ cuốn, ít nứt",
+          "B": "Tăng độ giòn",
+          "C": "Tạo vị ngọt",
+          "D": "Làm nhân chín"
+        },
+        "correct_answer": "A",
+        "correct_content": "Dễ cuốn, ít nứt"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "42",
+        "difficulty": "Thường",
+        "question": "Khi cho đường vào trà nóng và khuấy đến khi không còn thấy hạt, hiện tượng chính là gì?",
+        "options": {
+          "A": "Đường đông lại",
+          "B": "Đường bay hơi",
+          "C": "Đường lên men",
+          "D": "Đường hòa tan"
+        },
+        "correct_answer": "D",
+        "correct_content": "Đường hòa tan"
+      }
+    },
+    "product_name": "Xốt Cơm Trộn",
+    "image_file": "product_12.jpg"
+  },
+  {
+    "pair_id": "13",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "13",
+        "difficulty": "Thường",
+        "question": "Trong các cách sau, cách nào giúp hũ gia vị bột ít bị vón do ẩm?",
+        "options": {
+          "A": "Lấy bằng muỗng ướt",
+          "B": "Để hũ mở gần nồi đang sôi",
+          "C": "Cho thêm nước vào hũ",
+          "D": "Dùng muỗng khô và đậy kín sau khi lấy"
+        },
+        "correct_answer": "D",
+        "correct_content": "Dùng muỗng khô và đậy kín sau khi lấy"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "43",
+        "difficulty": "Thường",
+        "question": "Cây trạng nguyên thường được dùng để trang trí Noel. Nguồn gốc của cây này gắn với quốc gia nào?",
+        "options": {
+          "A": "Mexico",
+          "B": "Canada",
+          "C": "Na Uy",
+          "D": "Nhật Bản"
+        },
+        "correct_answer": "A",
+        "correct_content": "Mexico"
+      }
+    },
+    "product_name": "Xốt Trộn Gỏi Nộm",
+    "image_file": "product_13.jpg"
+  },
+  {
+    "pair_id": "14",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "14",
+        "difficulty": "Thường",
+        "question": "Trên bản nhạc, ký hiệu ♯ được gọi là gì?",
+        "options": {
+          "A": "Dấu giáng",
+          "B": "Dấu lặng",
+          "C": "Dấu thăng",
+          "D": "Dấu nhắc lại"
+        },
+        "correct_answer": "C",
+        "correct_content": "Dấu thăng"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "44",
+        "difficulty": "Thường",
+        "question": "Khi hát đồng ca, việc nào giúp cả nhóm vào câu đầu cùng lúc?",
+        "options": {
+          "A": "Mỗi người chọn một nhịp riêng",
+          "B": "Hát nhanh dần từ đầu",
+          "C": "Cùng nhìn hiệu lệnh lấy nhịp",
+          "D": "Chờ người bên cạnh hát hết câu"
+        },
+        "correct_answer": "C",
+        "correct_content": "Cùng nhìn hiệu lệnh lấy nhịp"
+      }
+    },
+    "product_name": "Xốt Me Chua Ngọt",
+    "image_file": "product_14.jpg"
+  },
+  {
+    "pair_id": "15",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "15",
+        "difficulty": "Khó",
+        "question": "Theo hướng dẫn của Dh Foods, một gói Xốt Gia Vị Hoàn Chỉnh Nướng Ngũ Vị dùng để ướp khoảng bao nhiêu thịt?",
+        "options": {
+          "A": "100–200 g",
+          "B": "250–350 g",
+          "C": "500–700 g",
+          "D": "900–1.100 g"
+        },
+        "correct_answer": "C",
+        "correct_content": "500–700 g"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "45",
+        "difficulty": "Khó",
+        "question": "Theo hướng dẫn trên trang sản phẩm, nên để thịt thấm Xốt Gia Vị Hoàn Chỉnh Nướng Ngũ Vị khoảng bao lâu trước khi nướng?",
+        "options": {
+          "A": "5–10 phút",
+          "B": "15–30 phút",
+          "C": "3–4 giờ",
+          "D": "1–2 giờ"
+        },
+        "correct_answer": "D",
+        "correct_content": "1–2 giờ"
+      }
+    },
+    "product_name": "Xốt BBQ Mật Ong",
+    "image_file": "product_15.jpg"
+  },
+  {
+    "pair_id": "16",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "16",
+        "difficulty": "Thường",
+        "question": "Nếu đang có 1 lít nước, bạn rót ra 350 ml thì còn lại bao nhiêu?",
+        "options": {
+          "A": "350 ml",
+          "B": "550 ml",
+          "C": "650 ml",
+          "D": "750 ml"
+        },
+        "correct_answer": "C",
+        "correct_content": "650 ml"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "46",
+        "difficulty": "Thường",
+        "question": "Khi nếm một món, cặp nào dưới đây đều là vị?",
+        "options": {
+          "A": "Nóng và lạnh",
+          "B": "Giòn và mềm",
+          "C": "Thơm và nồng",
+          "D": "Mặn và chua"
+        },
+        "correct_answer": "D",
+        "correct_content": "Mặn và chua"
+      }
+    },
+    "product_name": "Xốt Kim Quất",
+    "image_file": "product_16.jpg"
+  },
+  {
+    "pair_id": "17",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "17",
+        "difficulty": "Thường",
+        "question": "Đang làm nhân thịt xay cho bánh bao mà hết hành tươi. Dh Foods gợi ý dùng gì để thay thế?",
+        "options": {
+          "A": "Natural Tỏi Bột",
+          "B": "Natural Gừng Bột",
+          "C": "Natural Sả Bột",
+          "D": "Natural Hành Bột"
+        },
+        "correct_answer": "D",
+        "correct_content": "Natural Hành Bột"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "47",
+        "difficulty": "Thường",
+        "question": "Trong công thức Canh Chua Tôm của Dh Foods, nguyên liệu nào được gọt bỏ lớp vỏ xơ rồi cắt xéo thành khúc?",
+        "options": {
+          "A": "Dọc mùng",
+          "B": "Giá đỗ",
+          "C": "Rau om",
+          "D": "Cà chua"
+        },
+        "correct_answer": "A",
+        "correct_content": "Dọc mùng"
+      }
+    },
+    "product_name": "Xốt Trứng Muối",
+    "image_file": "product_17.jpg"
+  },
+  {
+    "pair_id": "18",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "18",
+        "difficulty": "Thường",
+        "question": "Quả gì có nhiều “mắt” trên vỏ, trên đầu lại đội cả một chùm lá?",
+        "options": {
+          "A": "Mít",
+          "B": "Na",
+          "C": "Dứa",
+          "D": "Thanh long"
+        },
+        "correct_answer": "C",
+        "correct_content": "Dứa"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "48",
+        "difficulty": "Thường",
+        "question": "Hai món cá chiên và thịt nướng cùng được Dh Foods gợi ý ướp với sản phẩm nào để thay tỏi tươi?",
+        "options": {
+          "A": "Natural Hành Bột",
+          "B": "Natural Tỏi Bột",
+          "C": "Natural Gừng Bột",
+          "D": "Natural Sả Bột"
+        },
+        "correct_answer": "B",
+        "correct_content": "Natural Tỏi Bột"
+      }
+    },
+    "product_name": "Xốt Muối Tiêu Tắc",
+    "image_file": "product_18.jpg"
+  },
+  {
+    "pair_id": "19",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "19",
+        "difficulty": "Khó",
+        "question": "Trong dãy mã 02, 06, 12, 20, 30, …, số tiếp theo theo quy luật là gì?",
+        "options": {
+          "A": "42",
+          "B": "40",
+          "C": "44",
+          "D": "48"
+        },
+        "correct_answer": "A",
+        "correct_content": "42"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "49",
+        "difficulty": "Thường",
+        "question": "Theo trang Xốt Kim Quất, nước cốt kim quất chiếm bao nhiêu phần trăm trong thành phần sản phẩm?",
+        "options": {
+          "A": "5%",
+          "B": "10%",
+          "C": "15%",
+          "D": "20%"
+        },
+        "correct_answer": "D",
+        "correct_content": "20%"
+      }
+    },
+    "product_name": "Natural Ớt Bột Hàn Quốc",
+    "image_file": "product_19.jpg"
+  },
+  {
+    "pair_id": "20",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "20",
+        "difficulty": "Thường",
+        "question": "Bộ phận nào của cây quế thường được dùng làm gia vị?",
+        "options": {
+          "A": "Hoa",
+          "B": "Rễ",
+          "C": "Vỏ",
+          "D": "Quả"
+        },
+        "correct_answer": "C",
+        "correct_content": "Vỏ"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "50",
+        "difficulty": "Thường",
+        "question": "Loại nào dưới đây là trái cây có múi?",
+        "options": {
+          "A": "Táo",
+          "B": "Chuối",
+          "C": "Xoài",
+          "D": "Chanh"
+        },
+        "correct_answer": "D",
+        "correct_content": "Chanh"
+      }
+    },
+    "product_name": "Natural Tỏi Bột",
+    "image_file": "product_20.jpg"
+  },
+  {
+    "pair_id": "21",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "21",
+        "difficulty": "Thường",
+        "question": "Bánh quy gingerbread gắn với loại gia vị nào ngay trong tên gọi?",
+        "options": {
+          "A": "Nghệ",
+          "B": "Gừng",
+          "C": "Hành",
+          "D": "Tỏi"
+        },
+        "correct_answer": "B",
+        "correct_content": "Gừng"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "51",
+        "difficulty": "Khó",
+        "question": "Hai hộp quà có cùng khối lượng. Thêm 200 g vào một hộp thì tổng khối lượng của cả hai là 1 kg. Ban đầu mỗi hộp nặng bao nhiêu?",
+        "options": {
+          "A": "300 g",
+          "B": "400 g",
+          "C": "500 g",
+          "D": "600 g"
+        },
+        "correct_answer": "B",
+        "correct_content": "400 g"
+      }
+    },
+    "product_name": "Natural Hành Bột",
+    "image_file": "product_21.jpg"
+  },
+  {
+    "pair_id": "22",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "22",
+        "difficulty": "Thường",
+        "question": "Để rắc đường bột thành một lớp mỏng trên mặt bánh, dụng cụ nào phù hợp nhất?",
+        "options": {
+          "A": "Nĩa",
+          "B": "Kẹp gắp",
+          "C": "Rây nhỏ",
+          "D": "Dao răng cưa"
+        },
+        "correct_answer": "C",
+        "correct_content": "Rây nhỏ"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "52",
+        "difficulty": "Thường",
+        "question": "Một đường chạy marathon chuẩn dài bao nhiêu?",
+        "options": {
+          "A": "40 km",
+          "B": "42,195 km",
+          "C": "45 km",
+          "D": "50 km"
+        },
+        "correct_answer": "B",
+        "correct_content": "42,195 km"
+      }
+    },
+    "product_name": "Natural Gừng Bột",
+    "image_file": "product_22.jpg"
+  },
+  {
+    "pair_id": "23",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "23",
+        "difficulty": "Thường",
+        "question": "Động vật nào dưới đây có ba trái tim?",
+        "options": {
+          "A": "Cá heo",
+          "B": "Bạch tuộc",
+          "C": "Cua biển",
+          "D": "Cá ngựa"
+        },
+        "correct_answer": "B",
+        "correct_content": "Bạch tuộc"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "53",
+        "difficulty": "Thường",
+        "question": "Sản phẩm nào được Dh Foods gọi là “vàng đen” của Tây Bắc và gợi ý dùng để pha nước chấm chẩm chéo?",
+        "options": {
+          "A": "Natural Hạt Dổi",
+          "B": "Natural Thảo Quả",
+          "C": "Natural Tiêu Đen Xay",
+          "D": "Natural Ớt Chỉ Thiên Xay"
+        },
+        "correct_answer": "A",
+        "correct_content": "Natural Hạt Dổi"
+      }
+    },
+    "product_name": "Natural Tiêu Đen Xay",
+    "image_file": "product_23.jpg"
+  },
+  {
+    "pair_id": "24",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "24",
+        "difficulty": "Thường",
+        "question": "Để lấy vỏ chanh bào làm gia vị, cần bào phần nào?",
+        "options": {
+          "A": "Phần hạt",
+          "B": "Phần nước cốt",
+          "C": "Lớp vỏ ngoài",
+          "D": "Phần cuống"
+        },
+        "correct_answer": "C",
+        "correct_content": "Lớp vỏ ngoài"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "54",
+        "difficulty": "Thường",
+        "question": "Trong phần giới thiệu Xốt Gia Vị Hoàn Chỉnh Phở Bò, Dh Foods nhắc đến bộ ba gia vị nào tạo mùi thơm đặc trưng của nước dùng?",
+        "options": {
+          "A": "Gừng, hành, tỏi",
+          "B": "Tiêu, ớt, sả",
+          "C": "Quế, hồi, thảo quả",
+          "D": "Riềng, nghệ, lá chanh"
+        },
+        "correct_answer": "C",
+        "correct_content": "Quế, hồi, thảo quả"
+      }
+    },
+    "product_name": "Natural Sả Bột",
+    "image_file": "product_24.jpg"
+  },
+  {
+    "pair_id": "25",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "25",
+        "difficulty": "Khó",
+        "question": "Có 24 hũ chia thành 3 nhóm. Nhóm thứ nhất có 5 hũ, nhóm thứ hai gấp đôi nhóm thứ nhất. Nhóm thứ ba có bao nhiêu hũ?",
+        "options": {
+          "A": "7",
+          "B": "9",
+          "C": "10",
+          "D": "12"
+        },
+        "correct_answer": "B",
+        "correct_content": "9"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "55",
+        "difficulty": "Thường",
+        "question": "Năm vòng Olympic có năm màu khác nhau. Màu nào sau đây không nằm trong năm màu của các vòng?",
+        "options": {
+          "A": "Trắng",
+          "B": "Đen",
+          "C": "Đỏ",
+          "D": "Xanh lá"
+        },
+        "correct_answer": "A",
+        "correct_content": "Trắng"
+      }
+    },
+    "product_name": "Natural Hạt Dổi",
+    "image_file": "product_25.jpg"
+  },
+  {
+    "pair_id": "26",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "26",
+        "difficulty": "Thường",
+        "question": "Trong công thức Canh Chua Tôm của Dh Foods, cặp nguyên liệu nào được xào nhanh sau khi phi thơm hành tỏi?",
+        "options": {
+          "A": "Cà chua và thơm",
+          "B": "Đậu bắp và giá đỗ",
+          "C": "Ngò gai và rau om",
+          "D": "Dọc mùng và đậu bắp"
+        },
+        "correct_answer": "A",
+        "correct_content": "Cà chua và thơm"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "56",
+        "difficulty": "Khó",
+        "question": "Một hộp quà mất 2 phút để gói. Ba người cùng làm, mỗi người gói một hộp tại một thời điểm và có cùng tốc độ. Gói xong 12 hộp mất bao lâu?",
+        "options": {
+          "A": "4 phút",
+          "B": "6 phút",
+          "C": "8 phút",
+          "D": "12 phút"
+        },
+        "correct_answer": "C",
+        "correct_content": "8 phút"
+      }
+    },
+    "product_name": "Muối Tôm Tây Ninh",
+    "image_file": "product_26.jpg"
+  },
+  {
+    "pair_id": "27",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "27",
+        "difficulty": "Thường",
+        "question": "Trong các cách chế biến dưới đây, cách nào làm chín thực phẩm chủ yếu bằng hơi nước?",
+        "options": {
+          "A": "Hấp",
+          "B": "Chiên",
+          "C": "Nướng",
+          "D": "Xào"
+        },
+        "correct_answer": "A",
+        "correct_content": "Hấp"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "57",
+        "difficulty": "Thường",
+        "question": "Trên trang Xốt Cơm Trộn, Dh Foods dùng tên gọi tiếng Hàn nào cho món cơm trộn ăn cùng các loại topping?",
+        "options": {
+          "A": "Kimbap",
+          "B": "Japchae",
+          "C": "Bulgogi",
+          "D": "Bibimbap"
+        },
+        "correct_answer": "D",
+        "correct_content": "Bibimbap"
+      }
+    },
+    "product_name": "Muối Chấm Hoa Quả",
+    "image_file": "product_27.jpg"
+  },
+  {
+    "pair_id": "28",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "28",
+        "difficulty": "Thường",
+        "question": "Theo mô tả của Dh Foods, điểm nào giúp Muối Tôm Sấy dễ bám vào trái cây khi chấm?",
+        "options": {
+          "A": "Có thêm nước cốt chanh",
+          "B": "Hạt muối nhỏ mịn",
+          "C": "Hạt muối to giòn",
+          "D": "Có lá chanh sấy"
+        },
+        "correct_answer": "B",
+        "correct_content": "Hạt muối nhỏ mịn"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "58",
+        "difficulty": "Thường",
+        "question": "Loài vật nào lớn nhất trên Trái Đất xét theo khối lượng?",
+        "options": {
+          "A": "Voi châu Phi",
+          "B": "Cá mập voi",
+          "C": "Cá voi xanh",
+          "D": "Hà mã"
+        },
+        "correct_answer": "C",
+        "correct_content": "Cá voi xanh"
+      }
+    },
+    "product_name": "Muối Tiêu Lá Chanh",
+    "image_file": "product_28.jpg"
+  },
+  {
+    "pair_id": "29",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "29",
+        "difficulty": "Thường",
+        "question": "Trong bốn món sau, món nào phù hợp nhất với cách gọi món tráng miệng?",
+        "options": {
+          "A": "Gỏi cuốn",
+          "B": "Cơm chiên",
+          "C": "Chè đậu xanh",
+          "D": "Bánh mì thịt"
+        },
+        "correct_answer": "C",
+        "correct_content": "Chè đậu xanh"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "59",
+        "difficulty": "Thường",
+        "question": "Trong thành phần Xốt Muối Tiêu Tắc, nước cốt tắc và tiêu lần lượt chiếm tỷ lệ bao nhiêu?",
+        "options": {
+          "A": "9,5% và 3%",
+          "B": "11,5% và 3%",
+          "C": "11,5% và 9,5%",
+          "D": "3% và 11,5%"
+        },
+        "correct_answer": "B",
+        "correct_content": "11,5% và 3%"
+      }
+    },
+    "product_name": "Sa Tế Tôm Ớt",
+    "image_file": "product_29.jpg"
+  },
+  {
+    "pair_id": "30",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "30",
+        "difficulty": "Thường",
+        "question": "Dh Foods gợi ý gia vị nào có thể thay gừng tươi khi làm món vịt kho gừng?",
+        "options": {
+          "A": "Natural Hành Bột",
+          "B": "Natural Tỏi Bột",
+          "C": "Natural Gừng Bột",
+          "D": "Natural Tiêu Đen Xay"
+        },
+        "correct_answer": "C",
+        "correct_content": "Natural Gừng Bột"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "60",
+        "difficulty": "Thường",
+        "question": "Đố mẹo: Hai người cha và hai người con đi nhận quà. Mỗi người nhận một hộp, nhưng cả nhóm chỉ lấy ba hộp. Nhóm đó có thể gồm những ai?",
+        "options": {
+          "A": "Ông, bố và con",
+          "B": "Bố, mẹ và con",
+          "C": "Hai anh em và một người bạn",
+          "D": "Hai người bố và hai người con riêng biệt"
+        },
+        "correct_answer": "A",
+        "correct_content": "Ông, bố và con"
+      }
+    },
+    "product_name": "Sa Tế Hội An",
+    "image_file": "product_30.jpg"
+  },
+  {
+    "pair_id": "31",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "61",
+        "difficulty": "Thường",
+        "question": "Sinh nhật của anh Nguyễn Trung Dũng, CEO Dh Foods, là ngày nào?",
+        "options": {
+          "A": "18/12",
+          "B": "23/12",
+          "C": "24/12",
+          "D": "25/12"
+        },
+        "correct_answer": "C",
+        "correct_content": "24/12"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "66",
+        "difficulty": "Thường",
+        "question": "Trong trò ô ăn quan, hai ô lớn ở hai đầu bàn chơi được gọi là gì?",
+        "options": {
+          "A": "Ô quân",
+          "B": "Ô quan",
+          "C": "Ô cái",
+          "D": "Ô đích"
+        },
+        "correct_answer": "B",
+        "correct_content": "Ô quan"
+      }
+    },
+    "product_name": "Bún Gạo",
+    "image_file": "product_31.jpg"
+  },
+  {
+    "pair_id": "32",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "62",
+        "difficulty": "Thường",
+        "question": "Dh Foods bắt đầu hành trình của mình vào ngày nào?",
+        "options": {
+          "A": "19/10/2010",
+          "B": "19/11/2012",
+          "C": "19/10/2012",
+          "D": "19/11/2013"
+        },
+        "correct_answer": "C",
+        "correct_content": "19/10/2012"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "67",
+        "difficulty": "Khó",
+        "question": "Một đội có 5 người. Mỗi người bắt tay với từng người còn lại đúng một lần. Có bao nhiêu cái bắt tay?",
+        "options": {
+          "A": "5",
+          "B": "8",
+          "C": "10",
+          "D": "20"
+        },
+        "correct_answer": "C",
+        "correct_content": "10"
+      }
+    },
+    "product_name": "Bún Mực",
+    "image_file": "product_32.jpg"
+  },
+  {
+    "pair_id": "33",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "63",
+        "difficulty": "Thường",
+        "question": "Đố vui: Thứ gì có thể lấp đầy căn phòng mà không chiếm chỗ trên bàn hay dưới sàn?",
+        "options": {
+          "A": "Hộp quà",
+          "B": "Ruy băng",
+          "C": "Ánh sáng",
+          "D": "Giấy gói"
+        },
+        "correct_answer": "C",
+        "correct_content": "Ánh sáng"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "68",
+        "difficulty": "Thường",
+        "question": "Trước khi trở về Việt Nam và thành lập Dh Foods, anh Nguyễn Trung Dũng từng có nhiều năm kinh doanh ở quốc gia nào?",
+        "options": {
+          "A": "Đức",
+          "B": "Pháp",
+          "C": "Nhật Bản",
+          "D": "Ba Lan"
+        },
+        "correct_answer": "D",
+        "correct_content": "Ba Lan"
+      }
+    },
+    "product_name": "Spaghetti Matcha",
+    "image_file": "product_33.jpg"
+  },
+  {
+    "pair_id": "34",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "64",
+        "difficulty": "Khó",
+        "question": "Theo bài viết kỷ niệm 13 năm Dh Foods, trong giai đoạn 2012–2013, công ty có bao nhiêu dòng sản phẩm chủ lực?",
+        "options": {
+          "A": "3 dòng",
+          "B": "4 dòng",
+          "C": "5 dòng",
+          "D": "6 dòng"
+        },
+        "correct_answer": "A",
+        "correct_content": "3 dòng"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "69",
+        "difficulty": "Thường",
+        "question": "Sau 14 năm phát triển, Dh Foods được công nhận danh hiệu nào vào năm 2026?",
+        "options": {
+          "A": "Thương hiệu Quốc gia Việt Nam",
+          "B": "Hàng Việt Nam chất lượng cao",
+          "C": "Sao Vàng đất Việt",
+          "D": "Thương hiệu Vàng TP.HCM"
+        },
+        "correct_answer": "A",
+        "correct_content": "Thương hiệu Quốc gia Việt Nam"
+      }
+    },
+    "product_name": "Xốt Tiêu Đen",
+    "image_file": "product_34.jpg"
+  },
+  {
+    "pair_id": "35",
+    "players": {
+      "A": {
+        "piece": "A",
+        "gift_code": "65",
+        "difficulty": "Thường",
+        "question": "Trên một xúc xắc chuẩn, mặt 6 nằm đối diện với mặt nào?",
+        "options": {
+          "A": "Mặt 2",
+          "B": "Mặt 3",
+          "C": "Mặt 1",
+          "D": "Mặt 5"
+        },
+        "correct_answer": "C",
+        "correct_content": "Mặt 1"
+      },
+      "B": {
+        "piece": "B",
+        "gift_code": "70",
+        "difficulty": "Khó",
+        "question": "Ba hộp quà có tổng khối lượng 900 g. Hai hộp giống nhau, hộp còn lại nặng 300 g. Mỗi hộp trong hai hộp giống nhau nặng bao nhiêu?",
+        "options": {
+          "A": "250 g",
+          "B": "350 g",
+          "C": "300 g",
+          "D": "450 g"
+        },
+        "correct_answer": "C",
+        "correct_content": "300 g"
+      }
+    },
+    "product_name": "Xốt Mù Tạt Chanh Ớt",
+    "image_file": "product_35.jpg"
+  }
+]

@@ -1,0 +1,5 @@
+node_modules/
+christmas.db
+christmas.db-shm
+christmas.db-wal
+product-images/
