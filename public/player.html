@@ -63,7 +63,7 @@
   }
 
   .logo-header img {
-    height: 90px;
+    height: 160px;
   }
 
   .logo-wrapper {
@@ -142,6 +142,7 @@
     width: 100%;
     object-fit: contain;
     border-radius: 12px;
+    background: var(--white);
   }
 
   .product-card .product-label {
@@ -321,13 +322,13 @@
   }
 
   .mascot-img {
-    width: 220px;
+    width: 280px;
     height: auto;
     margin-bottom: 8px;
   }
 
   .logo-img {
-    height: 100px;
+    height: 160px;
   }
 
   .result-text {
@@ -912,7 +913,7 @@ function showAnswerResult(piece, data) {
     }
 
     card.innerHTML = `
-      <img src="/images/mascot-ready.png" class="mascot-img" alt="Tớ sẵn sàng!">
+      <img src="/images/mascot-wrong.png" class="mascot-img" alt="Hu hu!">
       <div class="result-text result-wrong">Chưa chính xác!</div>
       <div id="challengeArea-${piece}">
         <button class="btn btn-gold" onclick="revealChallenge('${piece}')" id="btnChallenge-${piece}" ${data.challenge_text ? 'style="display:none"' : ''}>
@@ -998,7 +999,7 @@ async function showSummary() {
       if (player.is_correct) {
         resultHtml = `
           <div style="text-align:center;">
-            <img src="/images/mascot-correct.png" class="mascot-img" style="width:160px;" alt="Đúng rồi!">
+            <img src="/images/mascot-correct.png" class="mascot-img" style="width:200px;" alt="Đúng rồi!">
             <div class="result-text result-correct" style="font-size:16px;">Chính xác!</div>
             <div class="gift-code-box">
               <div class="label">🎁 Mã quà</div>
@@ -1009,7 +1010,7 @@ async function showSummary() {
       } else if (player.challenge_approved) {
         resultHtml = `
           <div style="text-align:center;">
-            <img src="/images/mascot-challenge-done.png" class="mascot-img" style="width:160px;" alt="Tui làm được rồi!">
+            <img src="/images/mascot-challenge-done.png" class="mascot-img" style="width:200px;" alt="Tui làm được rồi!">
             <div class="result-text result-correct" style="font-size:16px;">Đã hoàn thành thử thách!</div>
             <div class="gift-code-box">
               <div class="label">🎁 Mã quà</div>
@@ -1036,7 +1037,7 @@ async function showSummary() {
         }
         resultHtml = `
           <div style="text-align:center;">
-            <img src="/images/mascot-ready.png" class="mascot-img" style="width:160px;" alt="Tớ sẵn sàng!">
+            <img src="/images/mascot-wrong.png" class="mascot-img" style="width:200px;" alt="Hu hu!">
             <div class="result-text result-wrong" style="font-size:16px;">Chưa chính xác!</div>
             <div id="summaryChallenge-${player.piece}">${challengeArea}</div>
           </div>
