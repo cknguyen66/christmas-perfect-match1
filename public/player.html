@@ -63,15 +63,22 @@
   }
 
   .logo-header img {
-    height: 40px;
+    height: 60px;
   }
 
-  .logo-text {
-    font-size: 11px;
-    color: var(--gold-light);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-top: 6px;
+  .logo-wrapper {
+    display: inline-block;
+    position: relative;
+  }
+
+  .logo-wrapper .santa-hat {
+    position: absolute;
+    top: -18px;
+    right: -10px;
+    font-size: 24px;
+    transform: rotate(15deg);
+    filter: drop-shadow(1px 2px 2px rgba(0,0,0,0.3));
+    z-index: 2;
   }
 
   .title-card {
@@ -85,19 +92,49 @@
   }
 
   .title-card h1 {
-    font-size: 20px;
+    font-size: 26px;
     font-weight: 800;
     color: var(--dh-green);
-    line-height: 1.3;
+    line-height: 1.2;
+    text-shadow: 0 2px 4px rgba(0,62,45,0.1);
   }
 
-  .title-card h1 span { color: var(--red); }
+  .title-card h1 .christmas-text {
+    display: block;
+    font-size: 32px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #c0392b 0%, #e74c3c 40%, #d4a843 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    filter: drop-shadow(0 2px 4px rgba(192,57,43,0.3));
+  }
+
+  .title-card h1 .match-text {
+    display: block;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--dh-green);
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
 
   .title-card .subtitle {
-    font-size: 13px;
-    color: var(--dh-green-light);
+    font-size: 14px;
+    color: var(--warm-gold);
+    margin-top: 8px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    font-style: italic;
+  }
+
+  .title-card .deco-stars {
+    font-size: 14px;
+    letter-spacing: 6px;
+    color: var(--warm-gold);
     margin-top: 6px;
-    font-weight: 500;
   }
 
   .product-card {
@@ -110,10 +147,20 @@
   }
 
   .product-card img {
-    max-width: 200px;
-    max-height: 200px;
+    max-width: 280px;
+    max-height: 280px;
+    width: 100%;
     object-fit: contain;
     border-radius: 12px;
+  }
+
+  .product-card .product-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--warm-gold);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
   }
 
   .product-card .product-name {
@@ -290,7 +337,7 @@
   }
 
   .logo-img {
-    height: 44px;
+    height: 60px;
     filter: brightness(0) invert(1);
   }
 
@@ -438,8 +485,10 @@
 <div class="container">
   <!-- Logo -->
   <div class="logo-header">
-    <img src="/images/logo-dh-foods.png" alt="Dh Foods" class="logo-img">
-    <div class="logo-text">Gia vị Việt Nam</div>
+    <div class="logo-wrapper">
+      <img src="/images/logo-dh-foods.png" alt="Dh Foods" class="logo-img">
+      <span class="santa-hat">🎅</span>
+    </div>
   </div>
 
   <!-- Loading -->
@@ -459,12 +508,17 @@
   <!-- SCREEN: Welcome / Register -->
   <div id="registerScreen" class="hidden">
     <div class="title-card">
-      <div class="xmas-deco">🎄🎁🎅</div>
-      <h1>Christmas <span>Perfect Match</span></h1>
-      <div class="subtitle">Ghép đúng vị, mở quà bất ngờ</div>
+      <div class="xmas-deco">🎄✨🎁✨🎄</div>
+      <h1>
+        <span class="christmas-text">Christmas</span>
+        <span class="match-text">Perfect Match</span>
+      </h1>
+      <div class="subtitle">✦ Ghép đúng vị — Mở quà bất ngờ ✦</div>
+      <div class="deco-stars">⭐ ❄ ⭐ ❄ ⭐</div>
     </div>
 
     <div class="product-card">
+      <div class="product-label">🎁 Sản phẩm cặp của bạn</div>
       <img id="productImage" src="" alt="Sản phẩm">
       <div class="product-name" id="productName"></div>
     </div>
@@ -576,10 +630,19 @@ function connectSSE() {
   if (eventSource) eventSource.close();
   eventSource = new EventSource(`${API_BASE}/api/events/${pairId}`);
   eventSource.onmessage = (e) => {
-    const data = JSON.parse(e.data);
-    if (data.type === 'challenge_approved') {
-      handleChallengeApproved(data);
+    try {
+      const data = JSON.parse(e.data);
+      if (data.type === 'challenge_approved') {
+        handleChallengeApproved(data);
+      }
+    } catch (err) {
+      console.error('SSE parse error', err);
     }
+  };
+  eventSource.onerror = () => {
+    // Reconnect after 3 seconds if connection drops
+    eventSource.close();
+    setTimeout(() => connectSSE(), 3000);
   };
 }
 
@@ -594,22 +657,25 @@ function handleChallengeApproved(data) {
     pairState.player_b.gift_code = data.gift_code;
   }
 
-  // Update UI if on summary or result screen
+  // Update UI based on which screen is visible
   const summaryScreen = document.getElementById('summaryScreen');
   const resultScreen = document.getElementById('resultScreen');
+
   if (!summaryScreen.classList.contains('hidden')) {
+    // On summary screen → refresh summary to show updated gift code
     showSummary();
-  }
-  if (!resultScreen.classList.contains('hidden') && currentPiece === data.piece) {
-    // Refresh result display
+  } else if (!resultScreen.classList.contains('hidden') && currentPiece === data.piece) {
+    // On result screen viewing this piece → show gift code
     refreshCurrentResult(data);
   }
+  // If on another screen (question for piece B while A gets approved),
+  // local state is already updated → summary will show correctly when navigated to
 }
 
 function refreshCurrentResult(data) {
   const resultCard = document.getElementById('resultCard');
   resultCard.innerHTML = `
-    <img src="/images/mascot-correct.png" class="mascot-img" alt="Đúng rồi!">
+    <img src="/images/mascot-challenge-done.png" class="mascot-img" alt="Tui làm được rồi!">
     <div class="result-text result-correct">Đã hoàn thành thử thách!</div>
     <div class="gift-code-box">
       <div class="label">🎁 Mã quà của bạn</div>
@@ -794,7 +860,7 @@ function showAnswerResult(piece, data) {
     `;
   } else if (data.challenge_approved) {
     card.innerHTML = `
-      <img src="/images/mascot-correct.png" class="mascot-img" alt="Đúng rồi!">
+      <img src="/images/mascot-challenge-done.png" class="mascot-img" alt="Tui làm được rồi!">
       <div class="result-text result-correct">Đã hoàn thành thử thách!</div>
       <div class="gift-code-box">
         <div class="label">🎁 Mã quà của bạn</div>
@@ -907,7 +973,7 @@ async function showSummary() {
       } else if (player.challenge_approved) {
         resultHtml = `
           <div style="text-align:center;">
-            <img src="/images/mascot-correct.png" class="mascot-img" style="width:120px;" alt="Đúng rồi!">
+            <img src="/images/mascot-challenge-done.png" class="mascot-img" style="width:120px;" alt="Tui làm được rồi!">
             <div class="result-text result-correct" style="font-size:16px;">Đã hoàn thành thử thách!</div>
             <div class="gift-code-box">
               <div class="label">🎁 Mã quà</div>
