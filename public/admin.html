@@ -282,7 +282,7 @@
 
 <div class="admin-header">
   <div style="display:flex; align-items:center; gap:12px;">
-    <img src="/images/logo-dh-foods.png" alt="Dh Foods" style="height:52px; filter:brightness(0) invert(1);">
+    <img src="/images/logo-dh-foods-xmas.png" alt="Dh Foods" style="height:64px;">
     <div>
       <h1>🎄 Christmas Perfect Match</h1>
       <div class="brand">Bảng điều khiển BTC</div>
@@ -469,8 +469,22 @@ async function approveChallenge(pairId, piece, btn) {
     });
     const data = await res.json();
     if (data.success) {
-      // Reload
-      loadDashboard();
+      // Update locally instead of full reload for instant feedback
+      const parentCell = btn.closest('.gift-status');
+      if (parentCell) {
+        parentCell.innerHTML = `
+          <span class="badge badge-correct">Đã mở mã</span>
+          <div style="font-size:11px; color:#1565c0; margin-top:4px;">📋 BTC đã duyệt</div>
+        `;
+      }
+      // Update stats
+      const waitEl = document.getElementById('statWaiting');
+      const giftEl = document.getElementById('statGift');
+      if (waitEl) waitEl.textContent = Math.max(0, parseInt(waitEl.textContent) - 1);
+      if (giftEl) giftEl.textContent = parseInt(giftEl.textContent) + 1;
+      // Also update local data
+      const p = allPlayers.find(p => p.pair_id === pairId && p.piece === piece);
+      if (p) { p.challenge_approved = 1; p.gift_status = 'Đã mở mã'; }
     }
   } catch (e) {
     alert('Lỗi xác nhận. Thử lại.');

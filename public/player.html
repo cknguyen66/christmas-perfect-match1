@@ -71,16 +71,6 @@
     position: relative;
   }
 
-  .logo-wrapper .santa-hat {
-    position: absolute;
-    top: -18px;
-    right: -10px;
-    font-size: 24px;
-    transform: rotate(15deg);
-    filter: drop-shadow(1px 2px 2px rgba(0,0,0,0.3));
-    z-index: 2;
-  }
-
   .title-card {
     background: linear-gradient(135deg, var(--cream) 0%, #fff9f0 100%);
     border-radius: 20px;
@@ -337,8 +327,7 @@
   }
 
   .logo-img {
-    height: 60px;
-    filter: brightness(0) invert(1);
+    height: 72px;
   }
 
   .result-text {
@@ -486,8 +475,7 @@
   <!-- Logo -->
   <div class="logo-header">
     <div class="logo-wrapper">
-      <img src="/images/logo-dh-foods.png" alt="Dh Foods" class="logo-img">
-      <span class="santa-hat">🎅</span>
+      <img src="/images/logo-dh-foods-xmas.png" alt="Dh Foods" class="logo-img">
     </div>
   </div>
 
@@ -571,6 +559,33 @@ let selectedAnswer = null;
 let pairState = {};
 let eventSource = null;
 
+// --- localStorage state persistence ---
+function saveState() {
+  try {
+    const state = {
+      pairId,
+      currentPiece,
+      pairState,
+      timestamp: Date.now()
+    };
+    localStorage.setItem(`xmas_pair_${pairId}`, JSON.stringify(state));
+  } catch (e) { /* ignore */ }
+}
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem(`xmas_pair_${pairId}`);
+    if (!saved) return null;
+    const state = JSON.parse(saved);
+    // Expire after 24 hours
+    if (Date.now() - state.timestamp > 24 * 60 * 60 * 1000) {
+      localStorage.removeItem(`xmas_pair_${pairId}`);
+      return null;
+    }
+    return state;
+  } catch (e) { return null; }
+}
+
 // --- Extract pair ID from URL ---
 function getPairIdFromUrl() {
   const path = window.location.pathname;
@@ -611,6 +626,12 @@ async function init() {
     const res = await fetch(`${API_BASE}/api/pair/${pairId}`);
     if (!res.ok) throw new Error('Pair not found');
     pairState = await res.json();
+
+    // Restore saved currentPiece from localStorage
+    const saved = loadState();
+    if (saved && saved.currentPiece) {
+      currentPiece = saved.currentPiece;
+    }
 
     // Connect SSE
     connectSSE();
@@ -656,6 +677,7 @@ function handleChallengeApproved(data) {
     pairState.player_b.challenge_approved = true;
     pairState.player_b.gift_code = data.gift_code;
   }
+  saveState();
 
   // Update UI based on which screen is visible
   const summaryScreen = document.getElementById('summaryScreen');
@@ -682,6 +704,12 @@ function refreshCurrentResult(data) {
       <div class="code">${data.gift_code}</div>
     </div>
   `;
+  // Show summary button now that challenge is approved
+  if (currentPiece === 'B') {
+    const btnNext = document.getElementById('btnNext');
+    btnNext.textContent = 'Xem tổng hợp kết quả 📊';
+    btnNext.classList.remove('hidden');
+  }
 }
 
 function determineState() {
@@ -753,6 +781,7 @@ async function register() {
       pairState.name_a = data.already_registered ? data.name_a : nameA;
       pairState.name_b = data.already_registered ? data.name_b : nameB;
       currentPiece = 'A';
+      saveState();
       loadQuestion('A');
     }
   } catch (e) {
@@ -849,6 +878,8 @@ function showAnswerResult(piece, data) {
     if (data.gift_code) pairState.player_b.gift_code = data.gift_code;
   }
 
+  saveState();
+
   if (data.is_correct) {
     card.innerHTML = `
       <img src="/images/mascot-correct.png" class="mascot-img" alt="Đúng rồi!">
@@ -884,7 +915,7 @@ function showAnswerResult(piece, data) {
       <div class="result-text result-wrong">Chưa chính xác!</div>
       <div id="challengeArea-${piece}">
         <button class="btn btn-gold" onclick="revealChallenge('${piece}')" id="btnChallenge-${piece}" ${data.challenge_text ? 'style="display:none"' : ''}>
-          <img src="/images/mascot-challenge.png" style="width:32px; height:auto; vertical-align:middle; margin-right:6px;">Mở thử thách
+          🎯 Mở thử thách
         </button>
         ${challengeHtml}
       </div>
@@ -896,9 +927,12 @@ function showAnswerResult(piece, data) {
   if (piece === 'A') {
     btnNext.textContent = 'Tiếp tục – Người thứ hai trả lời ▶';
     btnNext.classList.remove('hidden');
-  } else {
+  } else if (data.is_correct || data.challenge_approved) {
     btnNext.textContent = 'Xem tổng hợp kết quả 📊';
     btnNext.classList.remove('hidden');
+  } else {
+    // Wrong answer, waiting for challenge — hide summary button
+    btnNext.classList.add('hidden');
   }
 }
 
@@ -931,6 +965,7 @@ async function revealChallenge(piece) {
 function goNext() {
   if (currentPiece === 'A') {
     currentPiece = 'B';
+    saveState();
     loadQuestion('B');
   } else {
     showSummary();
@@ -994,7 +1029,7 @@ async function showSummary() {
         } else {
           challengeArea = `
             <button class="btn btn-gold" onclick="revealChallengeSummary('${player.piece}', this)" style="font-size:14px; padding:12px;">
-              <img src="/images/mascot-challenge.png" style="width:28px; height:auto; vertical-align:middle; margin-right:4px;">Mở thử thách
+              🎯 Mở thử thách
             </button>
           `;
         }
