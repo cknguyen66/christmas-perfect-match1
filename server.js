@@ -450,6 +450,31 @@ app.post('/api/admin/approve/:pairId/:piece', requireAdmin, (req, res) => {
   res.json({ success: true, gift_code: player.gift_code });
 });
 
+// POST reset game - clear all player progress, keep questions & gift codes
+app.post('/api/admin/reset', requireAdmin, (req, res) => {
+  const resetTx = db.transaction(() => {
+    // Clear player progress (keep question data and gift codes)
+    db.prepare(`UPDATE players SET
+      player_name = NULL,
+      chosen_answer = NULL,
+      is_correct = NULL,
+      challenge_approved = 0,
+      answered_at = NULL,
+      registered_at = NULL
+    `).run();
+
+    // Clear all registrations
+    db.prepare('DELETE FROM pair_registration').run();
+  });
+
+  resetTx();
+
+  // Notify all admin clients
+  sendAdminSSE({ type: 'game_reset' });
+
+  res.json({ success: true, message: 'Game đã được reset thành công!' });
+});
+
 // ===================== SERVE FRONTEND =====================
 // No-cache headers for HTML files to prevent stale mobile cache
 app.use((req, res, next) => {
