@@ -101,7 +101,10 @@ function sendSSE(pairId, data) {
   if (pairClients) {
     const msg = `data: ${JSON.stringify(data)}\n\n`;
     for (const res of pairClients) {
-      try { res.write(msg); } catch(e) { pairClients.delete(res); }
+      try {
+        res.write(msg);
+        if (res.flush) res.flush();
+      } catch(e) { pairClients.delete(res); }
     }
   }
 }
@@ -115,12 +118,19 @@ app.get('/api/events/:pairId', (req, res) => {
     'Connection': 'keep-alive',
     'X-Accel-Buffering': 'no'
   });
+  res.flushHeaders();
   res.write(`data: ${JSON.stringify({type: 'connected'})}\n\n`);
 
   if (!clients.has(pairId)) clients.set(pairId, new Set());
   clients.get(pairId).add(res);
 
+  // Keepalive ping every 25 seconds to prevent proxy timeout
+  const keepAlive = setInterval(() => {
+    try { res.write(': keepalive\n\n'); } catch(e) { clearInterval(keepAlive); }
+  }, 25000);
+
   req.on('close', () => {
+    clearInterval(keepAlive);
     const s = clients.get(pairId);
     if (s) { s.delete(res); if (s.size === 0) clients.delete(pairId); }
   });
@@ -132,7 +142,10 @@ const adminClients = new Set();
 function sendAdminSSE(data) {
   const msg = `data: ${JSON.stringify(data)}\n\n`;
   for (const res of adminClients) {
-    try { res.write(msg); } catch(e) { adminClients.delete(res); }
+    try {
+      res.write(msg);
+      if (res.flush) res.flush();
+    } catch(e) { adminClients.delete(res); }
   }
 }
 
