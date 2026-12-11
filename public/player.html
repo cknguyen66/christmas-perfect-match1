@@ -912,8 +912,12 @@ function showAnswerResult(piece, data) {
       `;
     }
 
+    // If challenge is already revealed, show ready mascot; otherwise show wrong/crying mascot
+    const mascotSrc = data.challenge_text ? '/images/mascot-ready.png' : '/images/mascot-wrong.png';
+    const mascotAlt = data.challenge_text ? 'Sẵn sàng thử thách!' : 'Hu hu!';
+
     card.innerHTML = `
-      <img src="/images/mascot-wrong.png" class="mascot-img" alt="Hu hu!">
+      <img src="${mascotSrc}" class="mascot-img" alt="${mascotAlt}">
       <div class="result-text result-wrong">Chưa chính xác!</div>
       <div id="challengeArea-${piece}">
         <button class="btn btn-gold" onclick="revealChallenge('${piece}')" id="btnChallenge-${piece}" ${data.challenge_text ? 'style="display:none"' : ''}>
@@ -945,6 +949,18 @@ async function revealChallenge(piece) {
 
     const challengeBtn = document.getElementById(`btnChallenge-${piece}`);
     if (challengeBtn) challengeBtn.style.display = 'none';
+
+    // Switch mascot from "wrong/crying" to "ready" when challenge is revealed
+    const mascotImg = document.querySelector('#resultCard .mascot-img');
+    if (mascotImg) {
+      mascotImg.src = '/images/mascot-ready.png';
+      mascotImg.alt = 'Sẵn sàng thử thách!';
+    }
+    // Update result text
+    const resultText = document.querySelector('#resultCard .result-wrong');
+    if (resultText) {
+      resultText.textContent = 'Chưa chính xác!';
+    }
 
     const area = document.getElementById(`challengeArea-${piece}`);
     if (area) {
