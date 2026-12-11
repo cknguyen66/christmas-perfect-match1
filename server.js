@@ -451,6 +451,16 @@ app.post('/api/admin/approve/:pairId/:piece', requireAdmin, (req, res) => {
 });
 
 // ===================== SERVE FRONTEND =====================
+// No-cache headers for HTML files to prevent stale mobile cache
+app.use((req, res, next) => {
+  if (req.path.endsWith('.html') || req.path === '/' || req.path === '/admin' || req.path.startsWith('/pair/')) {
+    res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+    res.set('Pragma', 'no-cache');
+    res.set('Expires', '0');
+  }
+  next();
+});
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Player page - catch /pair/:id
