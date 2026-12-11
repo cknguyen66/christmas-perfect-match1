@@ -105,6 +105,22 @@
 
   .toolbar input { flex: 1; min-width: 200px; }
 
+  .btn-reset {
+    padding: 10px 18px;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+  }
+  .btn-reset:hover { opacity: 0.85; }
+  .btn-reset:disabled { opacity: 0.5; cursor: not-allowed; }
+
   .table-wrapper {
     padding: 0 24px 24px;
     overflow-x: auto;
@@ -321,6 +337,7 @@
     <option value="Đã mở mã">Đã mở mã</option>
     <option value="Chờ thử thách">Chờ thử thách</option>
   </select>
+  <button class="btn-reset" onclick="resetGame()">🔄 Reset Game</button>
 </div>
 
 <div class="table-wrapper">
@@ -502,12 +519,40 @@ function closeModal() {
   document.getElementById('challengeModal').classList.remove('show');
 }
 
+async function resetGame() {
+  if (!confirm('⚠️ Bạn có chắc muốn RESET toàn bộ game?\n\nTất cả dữ liệu người chơi (tên, câu trả lời, trạng thái thử thách) sẽ bị xóa.\nCâu hỏi và mã quà vẫn được giữ nguyên.')) return;
+  if (!confirm('🔴 XÁC NHẬN LẦN 2: Reset game không thể hoàn tác. Tiếp tục?')) return;
+
+  const btn = document.querySelector('.btn-reset');
+  btn.disabled = true;
+  btn.textContent = 'Đang reset...';
+
+  try {
+    const res = await fetch(`${API_BASE}/api/admin/reset`, {
+      method: 'POST',
+      headers: { 'X-Admin-Token': ADMIN_TOKEN }
+    });
+    const data = await res.json();
+    if (data.success) {
+      alert('✅ ' + data.message);
+      loadDashboard();
+    } else {
+      alert('❌ Lỗi: ' + (data.error || 'Không rõ'));
+    }
+  } catch (e) {
+    alert('❌ Lỗi kết nối. Thử lại sau.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🔄 Reset Game';
+  }
+}
+
 // SSE for real-time
 function connectAdminSSE() {
   eventSource = new EventSource(`${API_BASE}/api/admin/events?token=${ADMIN_TOKEN}`);
   eventSource.onmessage = (e) => {
     const data = JSON.parse(e.data);
-    if (['registration', 'answer', 'challenge_approved'].includes(data.type)) {
+    if (['registration', 'answer', 'challenge_approved', 'game_reset'].includes(data.type)) {
       loadDashboard();
     }
   };
