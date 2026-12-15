@@ -434,6 +434,23 @@
     margin: 8px 0;
   }
 
+  .emp-name-display {
+    padding: 10px 16px;
+    margin-top: 6px;
+    border-radius: 10px;
+    background: #e8f5f0;
+    color: var(--dh-green);
+    font-weight: 600;
+    font-size: 15px;
+    border: 2px solid var(--dh-green);
+  }
+
+  .emp-name-display.not-found {
+    background: #fff3f3;
+    color: var(--red);
+    border-color: var(--red);
+  }
+
   .hidden { display: none !important; }
 
   /* Loading */
@@ -513,11 +530,17 @@
     </div>
 
     <div class="form-card">
-      <label>🅰️ Họ tên người giữ mảnh A</label>
-      <input type="text" id="nameA" placeholder="Nhập họ tên..." autocomplete="off">
-      <label>🅱️ Họ tên người giữ mảnh B</label>
-      <input type="text" id="nameB" placeholder="Nhập họ tên..." autocomplete="off">
-      <button class="btn btn-primary" id="btnStart" onclick="register()">🎄 Bắt đầu</button>
+      <label>🅰️ Mã nhân viên — Mảnh A</label>
+      <input type="text" id="empIdA" placeholder="Nhập mã NV (VD: DH001)" autocomplete="off" oninput="lookupEmployee('A')" style="text-transform:uppercase;">
+      <div class="emp-name-display hidden" id="empNameA"></div>
+      <input type="hidden" id="nameA">
+
+      <label>🅱️ Mã nhân viên — Mảnh B</label>
+      <input type="text" id="empIdB" placeholder="Nhập mã NV (VD: DH002)" autocomplete="off" oninput="lookupEmployee('B')" style="text-transform:uppercase;">
+      <div class="emp-name-display hidden" id="empNameB"></div>
+      <input type="hidden" id="nameB">
+
+      <button class="btn btn-primary" id="btnStart" onclick="register()" disabled>🎄 Bắt đầu</button>
     </div>
   </div>
 
@@ -758,11 +781,61 @@ function showRegister() {
   document.getElementById('productName').textContent = pairState.product_name;
 }
 
+// --- Employee lookup ---
+let empLookupTimer = {};
+let empValid = { A: false, B: false };
+
+function lookupEmployee(piece) {
+  const input = document.getElementById(`empId${piece}`);
+  const display = document.getElementById(`empName${piece}`);
+  const hiddenName = document.getElementById(`name${piece}`);
+  const id = input.value.trim().toUpperCase();
+
+  empValid[piece] = false;
+  hiddenName.value = '';
+  updateStartButton();
+
+  if (id.length < 2) {
+    display.classList.add('hidden');
+    return;
+  }
+
+  // Debounce
+  clearTimeout(empLookupTimer[piece]);
+  empLookupTimer[piece] = setTimeout(async () => {
+    try {
+      const res = await fetch(`${API_BASE}/api/employee/${encodeURIComponent(id)}`);
+      const data = await res.json();
+      if (data.found) {
+        display.textContent = `✅ ${data.full_name}`;
+        display.className = 'emp-name-display';
+        hiddenName.value = data.full_name;
+        empValid[piece] = true;
+      } else {
+        display.textContent = '❌ Không tìm thấy mã nhân viên';
+        display.className = 'emp-name-display not-found';
+        empValid[piece] = false;
+      }
+      display.classList.remove('hidden');
+      updateStartButton();
+    } catch (e) {
+      display.textContent = '⚠️ Lỗi tra cứu';
+      display.className = 'emp-name-display not-found';
+      display.classList.remove('hidden');
+    }
+  }, 300);
+}
+
+function updateStartButton() {
+  const btn = document.getElementById('btnStart');
+  btn.disabled = !(empValid.A && empValid.B);
+}
+
 async function register() {
   const nameA = document.getElementById('nameA').value.trim();
   const nameB = document.getElementById('nameB').value.trim();
   if (!nameA || !nameB) {
-    alert('Vui lòng nhập đủ họ tên hai người!');
+    alert('Vui lòng nhập đúng mã nhân viên cho cả hai người!');
     return;
   }
 
