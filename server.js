@@ -542,6 +542,39 @@ app.post('/api/admin/approve/:pairId/:piece', requireAdmin, (req, res) => {
 });
 
 // POST reset game - clear all player progress, keep questions & gift codes
+// GET attendance - cross-reference employees with registered players
+app.get('/api/admin/attendance', requireAdmin, (req, res) => {
+  // Get all registered player names
+  const registeredPlayers = db.prepare(
+    'SELECT player_name FROM players WHERE player_name IS NOT NULL'
+  ).all().map(r => r.player_name.trim());
+
+  const registeredSet = new Set(registeredPlayers);
+
+  // Build attendance list from employeeMap
+  const attendance = Object.entries(employeeMap).map(([id, name]) => ({
+    employee_id: id,
+    full_name: name,
+    joined: registeredSet.has(name)
+  }));
+
+  // Sort: not joined first, then by employee_id
+  attendance.sort((a, b) => {
+    if (a.joined !== b.joined) return a.joined ? 1 : -1;
+    return a.employee_id.localeCompare(b.employee_id);
+  });
+
+  const total = attendance.length;
+  const joinedCount = attendance.filter(e => e.joined).length;
+
+  res.json({
+    total,
+    joined: joinedCount,
+    not_joined: total - joinedCount,
+    employees: attendance
+  });
+});
+
 app.post('/api/admin/reset', requireAdmin, (req, res) => {
   const resetTx = db.transaction(() => {
     // Clear player progress (keep question data and gift codes)
