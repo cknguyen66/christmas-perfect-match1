@@ -286,6 +286,98 @@
   .modal-btns .btn-cancel { background: #f0f0f0; color: #666; }
   .modal-btns .btn-confirm { background: var(--dh-green); color: var(--white); }
 
+  /* Tab switcher */
+  .tab-bar {
+    display: flex;
+    gap: 0;
+    padding: 0 24px;
+    margin-bottom: 4px;
+  }
+  .tab-btn {
+    padding: 10px 24px;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    color: #999;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    color: var(--dh-green);
+    border-bottom-color: var(--dh-green);
+  }
+  .tab-btn:hover:not(.active) { color: #666; }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Attendance */
+  .attendance-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 0 24px 16px;
+  }
+  .attendance-toolbar {
+    display: flex;
+    gap: 12px;
+    padding: 0 24px 12px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .attendance-toolbar input {
+    flex: 1; min-width: 200px;
+    padding: 10px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: 'Montserrat', sans-serif;
+    outline: none;
+  }
+  .attendance-toolbar input:focus { border-color: var(--dh-green); }
+  .attendance-toolbar select {
+    padding: 10px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: 'Montserrat', sans-serif;
+    outline: none;
+  }
+  .attendance-list {
+    padding: 0 24px 24px;
+  }
+  .att-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .att-table thead th {
+    background: var(--dh-green);
+    color: var(--white);
+    padding: 12px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: left;
+  }
+  .att-table tbody td {
+    padding: 10px 14px;
+    font-size: 13px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .att-table tbody tr:hover { background: #f9fafb; }
+  .att-table tbody tr:last-child td { border-bottom: none; }
+  .badge-joined { background: #e8f5e9; color: #2e7d32; }
+  .badge-notjoined { background: #ffebee; color: #c62828; }
+
   @media (max-width: 768px) {
     .stats-row { grid-template-columns: repeat(2, 1fr); }
     .admin-header { padding: 12px 16px; }
@@ -329,6 +421,14 @@
   </div>
 </div>
 
+<!-- Tab Bar -->
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('game')">🎮 Trò chơi</button>
+  <button class="tab-btn" onclick="switchTab('attendance')">📋 Điểm danh</button>
+</div>
+
+<!-- Game Tab -->
+<div class="tab-panel active" id="tab-game">
 <div class="toolbar">
   <input type="text" id="searchInput" placeholder="🔍 Tìm theo tên hoặc mã quà..." oninput="filterTable()">
   <select id="filterStatus" onchange="filterTable()">
@@ -360,6 +460,49 @@
     </tbody>
   </table>
 </div>
+
+</div><!-- end tab-game -->
+
+<!-- Attendance Tab -->
+<div class="tab-panel" id="tab-attendance">
+  <div class="attendance-stats">
+    <div class="stat-card">
+      <div class="number" id="attTotal">0</div>
+      <div class="label">Tổng nhân viên</div>
+    </div>
+    <div class="stat-card highlight">
+      <div class="number" id="attJoined">0</div>
+      <div class="label">Đã tham gia</div>
+    </div>
+    <div class="stat-card warning">
+      <div class="number" id="attNotJoined">0</div>
+      <div class="label">Chưa tham gia</div>
+    </div>
+  </div>
+  <div class="attendance-toolbar">
+    <input type="text" id="attSearch" placeholder="🔍 Tìm theo tên hoặc mã NV..." oninput="filterAttendance()">
+    <select id="attFilter" onchange="filterAttendance()">
+      <option value="">Tất cả</option>
+      <option value="joined">Đã tham gia</option>
+      <option value="not_joined">Chưa tham gia</option>
+    </select>
+  </div>
+  <div class="attendance-list">
+    <table class="att-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Mã NV</th>
+          <th>Họ tên</th>
+          <th>Trạng thái</th>
+        </tr>
+      </thead>
+      <tbody id="attTableBody">
+        <tr><td colspan="4" style="text-align:center; padding:40px; color:#999;">Đang tải...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div><!-- end tab-attendance -->
 
 <!-- Challenge Modal -->
 <div class="modal-overlay" id="challengeModal">
@@ -554,6 +697,9 @@ function connectAdminSSE() {
     const data = JSON.parse(e.data);
     if (['registration', 'answer', 'challenge_approved', 'game_reset'].includes(data.type)) {
       loadDashboard();
+      if (document.getElementById('tab-attendance').classList.contains('active')) {
+        loadAttendance();
+      }
     }
   };
   eventSource.onerror = () => {
@@ -563,6 +709,65 @@ function connectAdminSSE() {
       connectAdminSSE();
     }, 3000);
   };
+}
+
+// === Tab switching ===
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  document.querySelector(`.tab-btn[onclick="switchTab('${tab}')"]`).classList.add('active');
+  if (tab === 'attendance') loadAttendance();
+}
+
+// === Attendance ===
+let allEmployees = [];
+
+async function loadAttendance() {
+  try {
+    const res = await fetch(`${API_BASE}/api/admin/attendance`, {
+      headers: { 'X-Admin-Token': ADMIN_TOKEN }
+    });
+    const data = await res.json();
+    document.getElementById('attTotal').textContent = data.total;
+    document.getElementById('attJoined').textContent = data.joined;
+    document.getElementById('attNotJoined').textContent = data.not_joined;
+    allEmployees = data.employees;
+    renderAttendance(allEmployees);
+  } catch (e) {
+    console.error('Attendance error:', e);
+  }
+}
+
+function renderAttendance(list) {
+  const tbody = document.getElementById('attTableBody');
+  if (list.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:40px; color:#999;">Không tìm thấy</td></tr>';
+    return;
+  }
+  tbody.innerHTML = list.map((e, i) => `
+    <tr>
+      <td style="color:#999; font-size:12px;">${i + 1}</td>
+      <td style="font-weight:600; color:var(--dh-green); font-family:monospace;">${e.employee_id}</td>
+      <td style="font-weight:600;">${e.full_name}</td>
+      <td><span class="badge ${e.joined ? 'badge-joined' : 'badge-notjoined'}">${e.joined ? '✓ Đã tham gia' : '✗ Chưa tham gia'}</span></td>
+    </tr>
+  `).join('');
+}
+
+function filterAttendance() {
+  const search = document.getElementById('attSearch').value.toLowerCase().trim();
+  const filter = document.getElementById('attFilter').value;
+  const filtered = allEmployees.filter(e => {
+    const matchSearch = !search ||
+      e.full_name.toLowerCase().includes(search) ||
+      e.employee_id.toLowerCase().includes(search);
+    const matchFilter = !filter ||
+      (filter === 'joined' && e.joined) ||
+      (filter === 'not_joined' && !e.joined);
+    return matchSearch && matchFilter;
+  });
+  renderAttendance(filtered);
 }
 
 // Init
