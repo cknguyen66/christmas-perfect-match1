@@ -79,18 +79,90 @@ const seedTx = db.transaction(() => {
 });
 seedTx();
 
+// --- Employee lookup (mã nhân viên → họ tên) ---
+const employeeMap = {
+  'DH001': 'Nguyễn Trung Dũng',
+  'DH002': 'Bùi Thị Kim Xoạn',
+  'DH003': 'Võ Thị Thanh Huyền',
+  'DH006': 'Lê Thị Bích Diễm',
+  'DH031': 'Bùi Kim Yến',
+  'DH060': 'Nguyễn Trần Ý Anh',
+  'DH097': 'Lê Thị Tuyển',
+  'DH100': 'Nguyễn Ngọc Thúy Vy',
+  'DH104': 'Hoàng Thị Thảo',
+  'DH109': 'Đào Xuân Quyết',
+  'DH113': 'Lê Minh Chính',
+  'DH125': 'Huỳnh Mẫn Nhi',
+  'DH128': 'Nguyễn Thùy Trúc Dương',
+  'DH138': 'Trần Thị Phương Thanh',
+  'DH140': 'Trần Thanh Tiến',
+  'DH148': 'Tiêu Trần Nghị',
+  'DH150': 'Trần Thanh Dung',
+  'DH162': 'Phan Thị Thùy Ngân',
+  'DH164': 'Nguyễn Hạ Lục Hà',
+  'DH169': 'Nguyễn Thị Thanh Hoa',
+  'DH170': 'Lê Nguyễn Mỹ Huyền',
+  'DH183': 'Nguyễn Ngọc Kiều Trinh',
+  'DH189': 'Nguyễn Ngọc Bảo Ngân',
+  'DH205': 'Huỳnh Thị Huyền Thương',
+  'DH208': 'Hoàng Huy',
+  'DH209': 'Nguyễn Thị Thanh Thuỳ',
+  'DH213': 'Lê Ngọc Khả Vy',
+  'DH218': 'Nguyễn Thị Hiệp',
+  'DH225': 'Phạm Thị Hương Giang',
+  'DH226': 'Trần Thị Minh Thoa',
+  'DH227': 'Huỳnh Đoàn Minh Ngọc',
+  'DH228': 'Lê Hữu Hưng',
+  'DH236': 'Trần Thị Thanh Thủy',
+  'DH237': 'Dương Ngọc Duy',
+  'DH243': 'Nguyễn Thị Tú Yên',
+  'DH244': 'Nông Thị Ly',
+  'DH245': 'Trần Thị Thanh Thư',
+  'DH246': 'Nguyễn Hữu Thành',
+  'DH249': 'Nguyễn Thị Cẩm Lìl',
+  'DH257': 'Lê Minh Nhật',
+  'DH258': 'Vương Hồng Nhi',
+  'DH259': 'Lê Nguyễn Diễm Quyên',
+  'DH261': 'Huỳnh Thị Ánh Hồng',
+  'DH266': 'Phạm Võ Hoài Nam',
+  'DH274': 'Nguyễn Thị Mỹ Phương',
+  'DH275': 'Đinh Châu Hồng Hạnh',
+  'DH276': 'Nguyễn Cao Thủy Tiên',
+  'DH288': 'Lương Duy Bảo Ngọc',
+  'TTS104': 'Lê Phạm Thiên Ái',
+  'TTS111': 'Đỗ Bích Tâm',
+  'TTS113': 'Nguyễn Thị Diễm Quỳnh',
+  'TTS114': 'Lê Phương Uyên',
+  'TTS115': 'Nguyễn Thị Tú Tâm',
+  'TTS116': 'Nguyễn Trần Gia Huy',
+  'TTS118': 'Võ Ngọc Phương Thùy',
+  'TTS119': 'Huỳnh Phước Vinh',
+  'TTS120': 'Nguyễn Thanh Tấn',
+  'TTS121': 'Phùng Thị Ngọc Trinh',
+  'TTS122': 'Phạm Võ Hồng Dung',
+  'TTS125': 'Nguyễn Thị Kim Ngân',
+  'TTS127': 'Trần Quốc Hoàng',
+  'TTS128': 'Vương Ngọc Đan Thanh',
+  'TTS129': 'Nguyễn Xuân Gia Hân',
+  'TTS130': 'Nguyễn Huỳnh Thanh Sơn',
+  'TTS131': 'Trần Nguyễn Mai Anh',
+  'TTS132': 'Hồ Ngọc Phương Thanh',
+  'TTS134': 'Nguyễn Yến Nhi',
+  'TTS135': 'Nguyễn Thị Mỹ Hạnh',
+  'TTS136': 'Trần Nguyên Hạ Vy',
+};
+
 // --- Challenge texts (random pool) ---
 const challengeTexts = [
   "Hát một đoạn bất kỳ bài hát Giáng sinh mà bạn nhớ!",
   "Nhảy điệu Jingle Bell trong 15 giây!",
   "Đọc tên 5 sản phẩm Dh Foods trong 10 giây!",
-  "Làm mặt hài hước nhất cho BTC chấm điểm!",
-  "Chụp ảnh selfie với người bạn cùng cặp và tạo dáng Giáng sinh!",
-  "Hát bài 'We Wish You a Merry Christmas' bằng tiếng Việt!",
-  "Kể tên 3 loại gia vị Dh Foods trong 5 giây!",
-  "Làm hành động giả vờ nấu ăn trong 10 giây!",
-  "Nói '𝘔𝘦𝘳𝘳𝘺 𝘊𝘩𝘳𝘪𝘴𝘵𝘮𝘢𝘴' theo 3 giọng khác nhau!",
-  "Vỗ tay theo nhịp Jingle Bells trong 10 giây!",
+  "Cầm sản phẩm trên mảnh ghép của bạn và giới thiệu sản phẩm như đang quay quảng cáo trong 10 giây!",
+  "Gửi một lời chúc Giáng sinh có đủ ba từ: ấm áp, đồng đội và món ngon!",
+  "Gửi một lời cảm ơn đến một đồng nghiệp vì một việc cụ thể họ đã giúp bạn trong năm qua!",
+  "Cùng bạn ghép cặp tạo dáng quảng cáo sản phẩm trong 5 giây — bạn là người chọn dáng và đếm ngược!",
+  "Tìm 2 người cùng cặp khác, 4 người nắm tay tạo vòng tròn và xoay 3 vòng!",
+  "🔍 Tìm người giữ mảnh A của sản phẩm {product_name} và cùng đến gặp BTC.\n\nChọn 1 trong 2 thử thách:\n\n💍 Khác giới — Cầu hôn mảnh ghép: Quỳ một gối, giơ mảnh ghép như trao nhẫn. Người kia giả vờ bất ngờ, chìa ngón áp út nhận nhẫn. Giữ 3 giây!\n\n🐧 Cùng giới — Chim cánh cụt: Hai người ép khuỷu tay sát người, bước lạch bạch 5 bước về phía BTC rồi cúi chào!",
 ];
 
 // --- SSE for real-time updates ---
@@ -171,6 +243,17 @@ function requireAdmin(req, res, next) {
   if (token !== ADMIN_TOKEN) return res.status(403).json({ error: 'Forbidden' });
   next();
 }
+
+// ===================== EMPLOYEE LOOKUP =====================
+app.get('/api/employee/:id', (req, res) => {
+  const id = req.params.id.toUpperCase().trim();
+  const name = employeeMap[id];
+  if (name) {
+    res.json({ found: true, employee_id: id, full_name: name });
+  } else {
+    res.json({ found: false });
+  }
+});
 
 // ===================== PLAYER API =====================
 
@@ -302,6 +385,14 @@ app.post('/api/pair/:pairId/answer/:piece', (req, res) => {
   let challengeText = null;
   if (!isCorrect) {
     challengeText = challengeTexts[Math.floor(Math.random() * challengeTexts.length)];
+    // Replace {product_name} placeholder with a random product name from pairs table
+    if (challengeText.includes('{product_name}')) {
+      const allProducts = db.prepare('SELECT product_name FROM pairs').all();
+      if (allProducts.length > 0) {
+        const randomProduct = allProducts[Math.floor(Math.random() * allProducts.length)];
+        challengeText = challengeText.replace('{product_name}', randomProduct.product_name);
+      }
+    }
   }
 
   db.prepare('UPDATE players SET chosen_answer = ?, is_correct = ?, challenge_text = ?, answered_at = ? WHERE pair_id = ? AND piece = ?')
