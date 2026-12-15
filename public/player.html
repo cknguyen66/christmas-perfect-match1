@@ -451,6 +451,38 @@
     border-color: var(--red);
   }
 
+  /* Countdown timer */
+  .timer-bar-wrapper {
+    background: #e8e8e8;
+    border-radius: 10px;
+    height: 8px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+
+  .timer-bar {
+    height: 100%;
+    border-radius: 10px;
+    background: var(--dh-green);
+    transition: width 1s linear, background 0.3s;
+  }
+
+  .timer-bar.warning { background: var(--warm-gold); }
+  .timer-bar.danger { background: var(--red); }
+
+  .timer-text {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dh-green);
+    margin-bottom: 12px;
+  }
+
+  .timer-text.warning { color: var(--warm-gold); }
+  .timer-text.danger { color: var(--red); animation: pulse 0.5s ease-in-out infinite alternate; }
+
+  @keyframes pulse { from { opacity: 1; } to { opacity: 0.5; } }
+
   .hidden { display: none !important; }
 
   /* Loading */
@@ -552,6 +584,8 @@
 
     <div class="question-card">
       <div class="player-turn" id="playerTurn"></div>
+      <div class="timer-text" id="timerText">⏱ 20 giây</div>
+      <div class="timer-bar-wrapper"><div class="timer-bar" id="timerBar" style="width:100%"></div></div>
       <div class="question-text" id="questionText"></div>
       <div id="optionsContainer"></div>
       <button class="btn btn-primary" id="btnSubmit" onclick="submitAnswer()" disabled>Gửi đáp án</button>
@@ -582,6 +616,9 @@ let currentPiece = 'A';
 let selectedAnswer = null;
 let pairState = {};
 let eventSource = null;
+let countdownTimer = null;
+let timeLeft = 0;
+const QUESTION_TIME = 20;
 
 // --- localStorage state persistence ---
 function saveState() {
@@ -728,12 +765,10 @@ function refreshCurrentResult(data) {
       <div class="code">${data.gift_code}</div>
     </div>
   `;
-  // Show summary button now that challenge is approved
-  if (currentPiece === 'B') {
-    const btnNext = document.getElementById('btnNext');
-    btnNext.textContent = 'Xem tổng hợp kết quả 📊';
-    btnNext.classList.remove('hidden');
-  }
+  // Ensure summary button is visible
+  const btnNext = document.getElementById('btnNext');
+  btnNext.textContent = 'Xem tổng hợp kết quả 📊';
+  btnNext.classList.remove('hidden');
 }
 
 function determineState() {
@@ -908,6 +943,59 @@ function showQuestion(piece, data) {
 
   document.getElementById('btnSubmit').disabled = true;
   document.getElementById('btnSubmit').textContent = 'Gửi đáp án';
+
+  startCountdown();
+}
+
+function startCountdown() {
+  clearInterval(countdownTimer);
+  timeLeft = QUESTION_TIME;
+  const timerText = document.getElementById('timerText');
+  const timerBar = document.getElementById('timerBar');
+
+  timerBar.style.width = '100%';
+  timerBar.className = 'timer-bar';
+  timerText.className = 'timer-text';
+  timerText.textContent = `⏱ ${timeLeft} giây`;
+
+  countdownTimer = setInterval(() => {
+    timeLeft--;
+    const pct = (timeLeft / QUESTION_TIME) * 100;
+    timerBar.style.width = pct + '%';
+    timerText.textContent = `⏱ ${timeLeft} giây`;
+
+    if (timeLeft <= 5) {
+      timerBar.className = 'timer-bar danger';
+      timerText.className = 'timer-text danger';
+    } else if (timeLeft <= 10) {
+      timerBar.className = 'timer-bar warning';
+      timerText.className = 'timer-text warning';
+    }
+
+    if (timeLeft <= 0) {
+      clearInterval(countdownTimer);
+      timerText.textContent = '⏱ Hết giờ!';
+      autoSubmitTimeout();
+    }
+  }, 1000);
+}
+
+function autoSubmitTimeout() {
+  // Disable all options
+  document.querySelectorAll('.option-btn').forEach(b => {
+    b.disabled = true;
+    b.style.pointerEvents = 'none';
+    b.style.opacity = '0.6';
+  });
+
+  if (selectedAnswer) {
+    // Auto-submit what they selected
+    submitAnswer();
+  } else {
+    // No answer selected — submit a wrong answer
+    selectedAnswer = '__TIMEOUT__';
+    submitAnswer();
+  }
 }
 
 function selectOption(letter) {
@@ -919,16 +1007,20 @@ function selectOption(letter) {
 
 async function submitAnswer() {
   if (!selectedAnswer) return;
+  clearInterval(countdownTimer);
 
   const btn = document.getElementById('btnSubmit');
   btn.disabled = true;
   btn.textContent = 'Đang gửi...';
 
+  // If timeout with no selection, send a deliberately wrong answer
+  const answerToSend = selectedAnswer === '__TIMEOUT__' ? 'X' : selectedAnswer;
+
   try {
     const res = await fetch(`${API_BASE}/api/pair/${pairId}/answer/${currentPiece}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ answer: selectedAnswer })
+      body: JSON.stringify({ answer: answerToSend })
     });
     const data = await res.json();
     showAnswerResult(currentPiece, data);
@@ -1006,12 +1098,10 @@ function showAnswerResult(piece, data) {
   if (piece === 'A') {
     btnNext.textContent = 'Tiếp tục – Người thứ hai trả lời ▶';
     btnNext.classList.remove('hidden');
-  } else if (data.is_correct || data.challenge_approved) {
+  } else {
+    // Always show summary button for piece B
     btnNext.textContent = 'Xem tổng hợp kết quả 📊';
     btnNext.classList.remove('hidden');
-  } else {
-    // Wrong answer, waiting for challenge — hide summary button
-    btnNext.classList.add('hidden');
   }
 }
 
